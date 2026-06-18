@@ -130,7 +130,7 @@
     }
 
     .process-section .container ul {
-      text-align: left;
+      text-align: start;
       margin-inline: auto;
       width: fit-content;
     }
@@ -151,7 +151,7 @@
 
       .process-section .container>div:first-child {
         align-items: flex-start;
-        text-align: left;
+        text-align: start;
       }
 
       .process-section .container ul {
@@ -302,6 +302,19 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(244, 98, 58, 0.4);
       color: #fff;
+    }
+
+    .btn-white {
+      background-color: #FFFFFF !important;
+      color: var(--color-primary) !important;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-white:hover {
+      background-color: var(--color-secondary) !important;
+      color: #FFFFFF !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 98, 58, 0.4);
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -680,8 +693,8 @@
                   12-month performance warranty
                 </li>
             </div>
-            <a href="contact.html" class="btn"
-              style="width: 100%; justify-content: center; background-color: #fff; color: var(--color-primary); font-weight: 600;">Get
+            <a href="contact.html" class="btn btn-white"
+              style="width: 100%; justify-content: center; font-weight: 600;">Get
               Started</a>
           </div>
 
@@ -744,7 +757,7 @@
         <p style="text-align: center; margin-top: 32px; font-size: var(--size-caption);">
           All prices are starting points. Final quote depends on room size, material selection, and installation
           complexity.
-          <a href="contact.html" style="color: var(--color-primary);">Book your free assessment →</a>
+          <a href="contact.html">Book your free assessment →</a>
         </p>
 
       </div>
@@ -889,7 +902,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        &copy; 2025 AcoustiCore. All rights reserved.
+        &copy; 2026 AcoustiCore. All rights reserved.
       </div>
     </div>
   </footer>

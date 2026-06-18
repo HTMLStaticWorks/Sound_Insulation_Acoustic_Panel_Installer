@@ -157,4 +157,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* =========================================================================
+     ACTIVE LINK HIGHLIGHTING (NAVBAR & DRAWER)
+     ========================================================================= */
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  const allNavLinks = document.querySelectorAll('.nav-links a, .drawer-links a');
+  allNavLinks.forEach(link => {
+    const linkPath = link.getAttribute('href');
+    if (linkPath === currentPath) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+
+  /* =========================================================================
+     SCROLL UP BUTTON
+     ========================================================================= */
+  const scrollBtn = document.createElement('button');
+  scrollBtn.id = 'scroll-up-btn';
+  scrollBtn.setAttribute('aria-label', 'Scroll to top');
+  scrollBtn.innerHTML = '<i class="ph ph-arrow-up"></i>';
+  document.body.appendChild(scrollBtn);
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      scrollBtn.classList.add('visible');
+    } else {
+      scrollBtn.classList.remove('visible');
+    }
+  });
+
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
 });
+
