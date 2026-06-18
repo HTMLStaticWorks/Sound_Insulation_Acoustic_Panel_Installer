@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming Soon | AcoustiCore</title>
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      background-color: var(--color-bg);
+      position: relative;
+      overflow: hidden;
+      padding: calc(var(--spacing-base) * 4);
+    }
+    .wave-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.05;
+      pointer-events: none;
+    }
+    .wave-bg svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--color-primary);
+      stroke-width: 2;
+      fill: none;
+    }
+    .content-box {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      width: 100%;
+    }
+    h1 {
+      font-size: var(--size-h2);
+      margin-bottom: 16px;
+    }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 48px 0;
+      font-family: var(--font-mono);
+    }
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .countdown-value {
+      font-size: var(--size-h3);
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+    .countdown-label {
+      font-size: var(--size-caption);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+    .email-form {
+      display: flex;
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .email-form {
+        flex-direction: column;
+      }
+      .countdown {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wave-bg">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path class="wave-path" d="M0,160 C320,300,420,0,740,160 C1060,320,1120,60,1440,160" />
+      <path class="wave-path" d="M0,200 C320,340,420,40,740,200 C1060,360,1120,100,1440,200" style="opacity:0.5; animation-delay: -5s;" />
+    </svg>
+  </div>
+
+  <div class="content-box">
+    <div style="color: var(--color-primary); font-family: var(--font-heading); font-size: var(--size-h4); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+      <i class="ph ph-waves"></i> AcoustiCore
+    </div>
+    
+    <h1>Engineered Silence is Coming</h1>
+    <p class="lead">We are building a new digital experience for premium acoustic treatments and sound insulation.</p>
+    
+    <div class="countdown">
+      <div class="countdown-item">
+        <span class="countdown-value">14</span>
+        <span class="countdown-label">Days</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-value">08</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-value">45</span>
+        <span class="countdown-label">Mins</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-value">12</span>
+        <span class="countdown-label">Secs</span>
+      </div>
+    </div>
+    
+    <form class="email-form">
+      <!-- MAILCHIMP_EMBED_CODE -->
+      <input type="email" class="form-control" placeholder="Enter your email address" required style="flex: 1;">
+      <button type="submit" class="btn btn-primary">Notify Me</button>
+    </form>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

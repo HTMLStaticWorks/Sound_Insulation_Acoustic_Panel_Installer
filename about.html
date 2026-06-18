@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | AcoustiCore</title>
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  
+  <style>
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 0;
+    }
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      background-color: var(--color-border);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -1px;
+    }
+    .timeline-item {
+      padding: 20px 40px;
+      position: relative;
+      background-color: inherit;
+      width: 50%;
+    }
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      right: -8px;
+      background-color: var(--color-primary);
+      border: 4px solid var(--color-bg);
+      top: 24px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .left {
+      left: 0;
+    }
+    .right {
+      left: 50%;
+    }
+    .right::after {
+      left: -8px;
+    }
+    .timeline-content {
+      padding: 24px;
+      background-color: var(--color-surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+    }
+    
+    @media (max-width: 768px) {
+      .timeline::after { left: 31px; }
+      .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+      .timeline-item::after { left: 23px; }
+      .right { left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="ph ph-waves"></i> AcoustiCore
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+      </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+        <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <section class="page-header" style="background-color: var(--color-surface); text-align: center; padding-block: calc(var(--spacing-base) * 12);">
+      <div class="container">
+        <h1>Engineered Silence for Every Space</h1>
+        <p class="lead" style="max-width: 600px; margin: 0 auto;">We combine acoustic science with architectural aesthetics to deliver measurable noise control.</p>
+      </div>
+    </section>
+
+    <section class="story-section">
+      <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div>
+          <h2>The AcoustiCore Mission</h2>
+          <p>Founded in 2010 by a team of acoustic engineers and architectural designers, AcoustiCore was born out of frustration with generic, ineffective soundproofing "foam." We believed that acoustic treatment should be scientifically verified, structurally sound, and visually stunning.</p>
+          <p>Today, we design and manufacture premium broadband absorbers, diffusers, and specialized baffles that meet strict ASTM and ISO standards. Our installation teams ensure that the theoretical models match the physical reality in your space.</p>
+          <div style="display: flex; gap: 16px; margin-top: 32px;">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius);">
+              <i class="ph ph-certificate" style="font-size: 32px; color: var(--color-primary);"></i>
+              <div>
+                <strong>ISO 354</strong>
+                <div style="font-size: var(--size-caption); color: var(--color-text-muted);">Lab Certified</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius);">
+              <i class="ph ph-leaf" style="font-size: 32px; color: var(--color-secondary);"></i>
+              <div>
+                <strong>LEED</strong>
+                <div style="font-size: var(--size-caption); color: var(--color-text-muted);">Compliant Materials</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" alt="Team reviewing plans" style="border-radius: var(--radius); box-shadow: var(--shadow);">
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section" style="background-color: var(--color-surface);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Milestones</h2>
+          <p>A decade of pushing the boundaries of acoustic design.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item left">
+            <div class="timeline-content">
+              <h3 style="color: var(--color-primary);">2010</h3>
+              <p>AcoustiCore founded. First patent filed for multi-density broadband absorber core.</p>
+            </div>
+          </div>
+          <div class="timeline-item right">
+            <div class="timeline-content">
+              <h3 style="color: var(--color-primary);">2014</h3>
+              <p>Achieved record 45dB reduction in a commercial manufacturing facility retrofit.</p>
+            </div>
+          </div>
+          <div class="timeline-item left">
+            <div class="timeline-content">
+              <h3 style="color: var(--color-primary);">2018</h3>
+              <p>Launched the QRD-7 series hardwood diffusers for high-end mastering studios.</p>
+            </div>
+          </div>
+          <div class="timeline-item right">
+            <div class="timeline-content">
+              <h3 style="color: var(--color-primary);">2023</h3>
+              <p>Expanded operations globally, hitting the 500+ completed projects milestone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Acoustic Engineers</h2>
+        </div>
+        <div class="card-grid">
+          <div class="card" style="padding: 0; overflow: hidden;">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Michael T." style="width: 100%; height: 250px; object-fit: cover;">
+            <div style="padding: 24px; text-align: center;">
+              <h3>Michael T.</h3>
+              <p style="color: var(--color-primary); font-family: var(--font-mono); font-size: var(--size-caption);">Lead Acoustic Engineer</p>
+              <p>M.S. in Acoustics from Penn State. Specializes in low-frequency control.</p>
+            </div>
+          </div>
+          <div class="card" style="padding: 0; overflow: hidden;">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Dr. Sarah K." style="width: 100%; height: 250px; object-fit: cover;">
+            <div style="padding: 24px; text-align: center;">
+              <h3>Dr. Sarah K.</h3>
+              <p style="color: var(--color-primary); font-family: var(--font-mono); font-size: var(--size-caption);">Director of R&D</p>
+              <p>Pioneered our proprietary composite absorbing materials.</p>
+            </div>
+          </div>
+          <div class="card" style="padding: 0; overflow: hidden;">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="James L." style="width: 100%; height: 250px; object-fit: cover;">
+            <div style="padding: 24px; text-align: center;">
+              <h3>James L.</h3>
+              <p style="color: var(--color-primary); font-family: var(--font-mono); font-size: var(--size-caption);">Head of Installation</p>
+              <p>Over 15 years experience deploying treatments in complex architectural spaces.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="ph ph-waves"></i> AcoustiCore
+          </div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space. We provide industrial-precision sound insulation and acoustic treatments.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Recording Studios</a></li>
+            <li><a href="services.html">Corporate Offices</a></li>
+            <li><a href="services.html">Home Theaters</a></li>
+            <li><a href="services.html">Industrial Noise Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Acoustic Panels</a></li>
+            <li><a href="products.html">Diffusers</a></li>
+            <li><a href="products.html">Bass Traps</a></li>
+            <li><a href="products.html">Ceiling Baffles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AcoustiCore. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

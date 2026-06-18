@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | AcoustiCore</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <style>
+    .service-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: calc(var(--spacing-base) * 4);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .service-card-header i {
+      font-size: 40px;
+      color: var(--color-primary);
+    }
+
+    .service-card h3 {
+      margin-bottom: 0;
+      font-size: var(--size-h4);
+    }
+
+    .service-meta {
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: var(--size-caption);
+    }
+
+    .process-timeline {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-top: 64px;
+    }
+
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--color-border);
+      z-index: 1;
+    }
+
+    .process-step {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      flex: 1;
+      padding: 0 16px;
+    }
+
+    .process-icon {
+      width: 48px;
+      height: 48px;
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px auto;
+      font-size: 24px;
+      color: var(--color-primary);
+    }
+
+    @media (max-width: 768px) {
+      .process-timeline {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .process-timeline::before {
+        display: none;
+      }
+    }
+
+    /* Responsive grid configurations for service cards */
+    .card-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="ph ph-waves"></i> AcoustiCore
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+    <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="page-header"
+      style="background-color: var(--color-surface); text-align: center; padding-block: calc(var(--spacing-base) * 12);">
+      <div class="container">
+        <h1>Acoustic Services</h1>
+        <p class="lead" style="max-width: 600px; margin: 0 auto;">Comprehensive sound management and panel installation
+          for professional environments.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="card-grid">
+
+          <!-- Card 1 -->
+          <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+            <img src="assets/images/service-studio-treatment.jpg" alt="Recording Studio Treatment"
+              style="width: 100%; height: 200px; object-fit: cover; display: block;">
+            <div style="padding: 28px; display: flex; flex-direction: column; flex: 1;">
+              <div class="service-card-header">
+                <i class="ph ph-microphone-stage"></i>
+                <h3>Recording Studio Treatment</h3>
+              </div>
+              <p>Complete control room and live room acoustic design. We target specific RT60 decay times and eliminate
+                modal ringing using tuned bass traps and broadband absorbers.</p>
+              <div class="service-meta">
+                <span><strong style="color: var(--color-text);">NRC Target:</strong> 0.85 - 1.05</span>
+                <span><strong style="color: var(--color-text);">From:</strong> $4,500</span>
+              </div>
+              <div style="margin-top: auto; padding-top: 20px;">
+                <a href="contact.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                  <i class="ph ph-calendar-check" style="margin-right: 8px;"></i> Book Now
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+            <img src="assets/images/service-office-masking.jpg" alt="Office Sound Masking"
+              style="width: 100%; height: 200px; object-fit: cover; display: block;">
+            <div style="padding: 28px; display: flex; flex-direction: column; flex: 1;">
+              <div class="service-card-header">
+                <i class="ph ph-buildings"></i>
+                <h3>Office Sound Masking</h3>
+              </div>
+              <p>Improve speech privacy and reduce distraction in open-plan offices using a combination of suspended
+                ceiling baffles and electronic sound masking systems.</p>
+              <div class="service-meta">
+                <span><strong style="color: var(--color-text);">NRC Target:</strong> 0.70 - 0.90</span>
+                <span><strong style="color: var(--color-text);">From:</strong> $2,800</span>
+              </div>
+              <div style="margin-top: auto; padding-top: 20px;">
+                <a href="contact.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                  <i class="ph ph-calendar-check" style="margin-right: 8px;"></i> Book Now
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+            <img src="assets/images/service-home-theater.jpg" alt="Home Theater Optimization"
+              style="width: 100%; height: 200px; object-fit: cover; display: block;">
+            <div style="padding: 28px; display: flex; flex-direction: column; flex: 1;">
+              <div class="service-card-header">
+                <i class="ph ph-armchair"></i>
+                <h3>Home Theater Optimization</h3>
+              </div>
+              <p>Maximize your investment in high-end audio gear. We strategically place absorbers and diffusers to
+                create a massive soundstage with precise imaging.</p>
+              <div class="service-meta">
+                <span><strong style="color: var(--color-text);">NRC Target:</strong> 0.75 - 0.95</span>
+                <span><strong style="color: var(--color-text);">From:</strong> $3,200</span>
+              </div>
+              <div style="margin-top: auto; padding-top: 20px;">
+                <a href="contact.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                  <i class="ph ph-calendar-check" style="margin-right: 8px;"></i> Book Now
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+            <img src="assets/images/service-industrial.jpg" alt="Industrial Noise Control"
+              style="width: 100%; height: 200px; object-fit: cover; display: block;">
+            <div style="padding: 28px; display: flex; flex-direction: column; flex: 1;">
+              <div class="service-card-header">
+                <i class="ph ph-factory"></i>
+                <h3>Industrial Noise Control</h3>
+              </div>
+              <p>OSHA-compliant noise reduction strategies for manufacturing facilities, utilizing heavy-duty acoustic
+                enclosures and mass-loaded vinyl barriers.</p>
+              <div class="service-meta">
+                <span><strong style="color: var(--color-text);">STC Target:</strong> 40 - 65</span>
+                <span><strong style="color: var(--color-text);">From:</strong> $8,500</span>
+              </div>
+              <div style="margin-top: auto; padding-top: 20px;">
+                <a href="contact.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                  <i class="ph ph-calendar-check" style="margin-right: 8px;"></i> Book Now
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+            <img src="assets/images/service-retrofit.jpg" alt="Retrofit Insulation"
+              style="width: 100%; height: 200px; object-fit: cover; display: block;">
+            <div style="padding: 28px; display: flex; flex-direction: column; flex: 1;">
+              <div class="service-card-header">
+                <i class="ph ph-wall"></i>
+                <h3>Retrofit Insulation</h3>
+              </div>
+              <p>Upgrading existing wall assemblies to block sound transmission between rooms, utilizing resilient
+                channels and specialized acoustic insulation batting.</p>
+              <div class="service-meta">
+                <span><strong style="color: var(--color-text);">STC Target:</strong> 50+</span>
+                <span><strong style="color: var(--color-text);">From:</strong> $1,500</span>
+              </div>
+              <div style="margin-top: auto; padding-top: 20px;">
+                <a href="contact.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                  <i class="ph ph-calendar-check" style="margin-right: 8px;"></i> Book Now
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 — NEW -->
+          <div class="service-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+            <img src="assets/images/service-broadcast.jpg" alt="Broadcast Studio Design"
+              style="width: 100%; height: 200px; object-fit: cover; display: block;">
+            <div style="padding: 28px; display: flex; flex-direction: column; flex: 1;">
+              <div class="service-card-header">
+                <i class="ph ph-radio"></i>
+                <h3>Broadcast Studio Design</h3>
+              </div>
+              <p>Purpose-built acoustic environments for radio, podcast, and video production studios. Dead-dry sound
+                with zero room coloration for clean on-air performance.</p>
+              <div class="service-meta">
+                <span><strong style="color: var(--color-text);">NRC Target:</strong> 0.90 - 1.10</span>
+                <span><strong style="color: var(--color-text);">From:</strong> $5,200</span>
+              </div>
+              <div style="margin-top: auto; padding-top: 20px;">
+                <a href="contact.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                  <i class="ph ph-calendar-check" style="margin-right: 8px;"></i> Book Now
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section style="background-color: var(--color-surface); padding-block: calc(var(--spacing-base) * 12);">
+      <div class="container" style="max-width: 600px; margin-inline: auto;">
+        <div class="section-header" style="text-align: center; margin-bottom: 40px;">
+          <h2>Book a Service Consultation</h2>
+          <p>Tell us about your project, and our acoustic engineers will get back to you with a customized plan.</p>
+        </div>
+
+        <div
+          style="background-color: var(--color-bg); padding: 40px; border-radius: var(--radius); border: 1px solid var(--color-border); box-shadow: var(--shadow);">
+          <form action="#" method="POST" style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 8px; text-align: start;">
+              <label style="font-weight: var(--weight-label); font-size: var(--size-label); color: var(--color-text);"
+                for="name">Full Name *</label>
+              <input type="text" id="name" name="name" required placeholder="" class="form-control"
+                style="width: 100%;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; text-align: start;">
+              <label style="font-weight: var(--weight-label); font-size: var(--size-label); color: var(--color-text);"
+                for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required placeholder="" class="form-control"
+                style="width: 100%;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; text-align: start;">
+              <label style="font-weight: var(--weight-label); font-size: var(--size-label); color: var(--color-text);"
+                for="service">Select Service *</label>
+              <select id="service" name="service" required class="form-control" style="width: 100%;">
+                <option value="">Choose a service...</option>
+                <option value="Recording Studio Treatment">Recording Studio Treatment</option>
+                <option value="Office Sound Masking">Office Sound Masking</option>
+                <option value="Home Theater Optimization">Home Theater Optimization</option>
+                <option value="Industrial Noise Control">Industrial Noise Control</option>
+                <option value="Retrofit Insulation">Retrofit Insulation</option>
+                <option value="Broadcast Studio Design">Broadcast Studio Design</option>
+              </select>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; text-align: start;">
+              <label style="font-weight: var(--weight-label); font-size: var(--size-label); color: var(--color-text);"
+                for="details">Project Details *</label>
+              <textarea id="details" name="details" required rows="4"
+                placeholder="Briefly describe your space and soundproofing goals..." class="form-control"
+                style="width: 100%;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary"
+              style="justify-content: center; width: 100%; margin-top: 10px;">Submit Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <!-- Footer content omitted for brevity in thought, but must be full in HTML -->
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="ph ph-waves"></i> AcoustiCore
+          </div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space. We provide industrial-precision
+            sound insulation and acoustic treatments.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Recording Studios</a></li>
+            <li><a href="services.html">Corporate Offices</a></li>
+            <li><a href="services.html">Home Theaters</a></li>
+            <li><a href="services.html">Industrial Noise Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Acoustic Panels</a></li>
+            <li><a href="products.html">Diffusers</a></li>
+            <li><a href="products.html">Bass Traps</a></li>
+            <li><a href="products.html">Ceiling Baffles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AcoustiCore. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

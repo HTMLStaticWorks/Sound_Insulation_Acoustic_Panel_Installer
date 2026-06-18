@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcoustiCore | Engineered Silence</title>
+  <meta name="description"
+    content="AcoustiCore provides industrial-precision sound insulation and acoustic panel installation for studios, offices, and home theaters.">
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <style>
+    /* Home 2 Specific */
+    .parallax-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('assets/images/home2-hero.jpg');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      color: #fff;
+    }
+
+    .parallax-hero h1,
+    .parallax-hero p {
+      color: #fff;
+    }
+
+    .stagger-text span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards;
+      margin-right: 0.25em;
+      /* ADD THIS */
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stats-section {
+      padding-block: calc(var(--spacing-base) * 10);
+      background-color: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: calc(var(--spacing-base) * 4);
+      text-align: center;
+    }
+
+    @media (min-width: 481px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stat-number {
+      font-family: var(--font-mono);
+      font-size: var(--size-h2);
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-block-end: 8px;
+    }
+
+    .stat-label {
+      font-weight: var(--weight-label);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Hero Buttons Styling & Contrast Fix */
+    .hero-btn-container {
+      margin-top: 32px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn-container .btn {
+      min-width: 240px;
+    }
+
+    .hero-btn-container .btn-outline {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.4) !important;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-btn-container .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.2) !important;
+      border-color: #FFFFFF !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Process section overrides */
+    .process-section .container {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .process-section .container>div:first-child {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .process-section .container ul {
+      text-align: left;
+      margin-inline: auto;
+      width: fit-content;
+    }
+
+    .process-section .container img {
+      width: 100%;
+      height: auto;
+      max-height: 450px;
+      object-fit: cover;
+    }
+
+    @media (min-width: 992px) {
+      .process-section .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+
+      .process-section .container>div:first-child {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .process-section .container ul {
+        margin-inline: 0;
+      }
+
+      .process-section .container img {
+        height: 100%;
+        max-height: none;
+      }
+    }
+
+    /* Before/After Section responsive overrides */
+    .before-after-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-border);
+    }
+
+    .before-after-split img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (min-width: 576px) {
+      .before-after-split {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .before-after-split img {
+        height: 480px;
+      }
+    }
+
+    /* Pricing Section Grid styling */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 481px) and (max-width: 991px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid>div:nth-child(3) {
+        grid-column: 1 / span 2;
+        width: 100%;
+        max-width: calc(50% - 12px);
+        margin-inline: auto;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .pricing-grid>div:nth-child(3) {
+        grid-column: auto;
+        max-width: 100%;
+        margin-inline: 0;
+      }
+    }
+
+    /* Soundproofing types overrides */
+    .soundproofing-section .card-grid {
+      margin-top: calc(var(--spacing-base) * 6);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 481px) and (max-width: 991px) {
+      .soundproofing-section .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .soundproofing-section .card-grid .card:nth-child(3) {
+        grid-column: 1 / span 2;
+        width: 100%;
+        max-width: calc(50% - 12px);
+        margin-inline: auto;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .soundproofing-section .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .soundproofing-section .card-grid .card:nth-child(3) {
+        grid-column: auto;
+        max-width: 100%;
+        margin-inline: 0;
+      }
+    }
+
+    /* Soundproofing types card alignment and equal height button alignment */
+    .soundproofing-section .card-grid .card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .soundproofing-section .card-grid .card>div {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .soundproofing-section .card-grid .card p {
+      margin-bottom: 24px;
+    }
+
+    .soundproofing-section .card-grid .card .btn {
+      margin-top: auto;
+    }
+
+    /* CTA button styling & hover */
+    .cta-btn {
+      background-color: var(--color-secondary);
+      color: #fff;
+      padding: 16px 36px;
+      font-size: 1.125rem;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-weight: var(--weight-btn);
+    }
+
+    .cta-btn:hover {
+      background-color: #d84b25;
+      /* Slightly darker Coral */
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 98, 58, 0.4);
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="ph ph-waves"></i> AcoustiCore
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html" class="active">Home 2</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DRAWER -->
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+    <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <section class="parallax-hero">
+      <div class="container">
+
+        <!-- Eyebrow label -->
+        <div
+          style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 6px 16px; margin-bottom: 24px;">
+          <i class="ph ph-waveform" style="color: var(--color-secondary);"></i>
+          <span
+            style="font-family: var(--font-mono); font-size: var(--size-caption); color: rgba(255,255,255,0.8); letter-spacing: 1px; text-transform: uppercase;">Acoustic
+            Engineering Since 2010</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="stagger-text" id="hero-title"></h1>
+
+        <!-- Subtext -->
+        <p class="lead fade-in-up" style="animation-delay: 0.5s; max-width: 600px; margin: 0 auto 16px auto;">
+          Uncompromising acoustic design for the most demanding environments. We measure, analyze, and deploy custom
+          noise control solutions globally.
+        </p>
+
+        <!-- Trust line -->
+        <p class="fade-in-up"
+          style="animation-delay: 0.65s; font-family: var(--font-mono); font-size: var(--size-caption); color: rgba(255,255,255,0.5); max-width: 600px; margin: 0 auto 40px auto;">
+          ISO 354 Certified &nbsp;·&nbsp; ASTM E1395 Compliant &nbsp;·&nbsp; 500+ Projects Delivered
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-btn-container fade-in-up" style="animation-delay: 0.8s;">
+          <a href="contact.html" class="btn btn-primary" style="padding: 14px 32px; font-size: 1.0625rem;">
+            Start Your Project
+          </a>
+          <a href="case-studies.html" class="btn btn-outline" style="padding: 14px 32px; font-size: 1.0625rem;">
+            View Case Studies
+          </a>
+        </div>
+
+        <!-- Scroll indicator -->
+        <a href="#content-start"
+          style="margin-top: 64px; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.4; text-decoration: none; transition: opacity 0.2s ease;"
+          onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='0.4'">
+          <span
+            style="font-family: var(--font-mono); font-size: 0.7rem; color: #fff; letter-spacing: 2px; text-transform: uppercase;">Scroll</span>
+          <i class="ph ph-arrow-down" style="color: #fff; font-size: 18px;"></i>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="stats-section" id="content-start">
+      <div class="container">
+        <div class="stats-grid">
+          <div>
+            <div class="stat-number" data-target="500">0</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div>
+            <div class="stat-number" data-target="40" data-suffix="dB">0</div>
+            <div class="stat-label">Avg. Noise Reduction</div>
+          </div>
+          <div>
+            <div class="stat-number" data-target="98" data-suffix="%">0</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Different Layout Section -->
+    <section class="process-section">
+      <div class="container">
+        <div
+          style="background-color: var(--color-surface); padding: 48px; border-radius: var(--radius); border: 1px solid var(--color-border);">
+          <h2>Our Data-Driven Methodology</h2>
+          <p>We don't guess. We measure. Our proprietary 4-step process ensures predictable results.</p>
+          <ul style="list-style: none; padding-left: 0; margin-top: 24px;">
+            <li style="margin-bottom: 24px; display: flex; gap: 16px;">
+              <div
+                style="background: var(--color-primary); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">
+                1</div>
+              <div>
+                <h4 style="margin-bottom: 8px;">Acoustic Profiling</h4>
+                <p style="margin-bottom: 0;">Comprehensive spectral analysis of the existing space.</p>
+              </div>
+            </li>
+            <li style="margin-bottom: 24px; display: flex; gap: 16px;">
+              <div
+                style="background: var(--color-primary); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">
+                2</div>
+              <div>
+                <h4 style="margin-bottom: 8px;">3D Predictive Modeling</h4>
+                <p style="margin-bottom: 0;">Virtual acoustic simulation before any panels are cut.</p>
+              </div>
+            </li>
+            <li style="display: flex; gap: 16px;">
+              <div
+                style="background: var(--color-primary); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">
+                3</div>
+              <div>
+                <h4 style="margin-bottom: 8px;">Precision Installation</h4>
+                <p style="margin-bottom: 0;">Deployment by certified technicians.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <img src="assets/images/process-methodology.jpg" alt="Acoustic Measurement"
+            style="border-radius: var(--radius); box-shadow: var(--shadow);">
+        </div>
+      </div>
+    </section>
+    <!-- BEFORE / AFTER SECTION -->
+    <section class="before-after-section" style="background-color: var(--color-surface);">
+      <div class="container">
+
+        <div class="section-header">
+          <h2>The AcoustiCore Transformation</h2>
+          <p>Every space tells a different acoustic story. We rewrite it with precision engineering and premium
+            materials.</p>
+        </div>
+
+        <!-- Split Panel -->
+        <div class="before-after-split">
+
+          <!-- Before -->
+          <div style="position: relative;">
+            <img src="assets/images/room-before.jpg" alt="Before acoustic treatment">
+            <div
+              style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);">
+            </div>
+            <div
+              style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 6px 16px;">
+              <span
+                style="font-family: var(--font-mono); font-size: var(--size-caption); color: #fff; letter-spacing: 1px; text-transform: uppercase;">Before</span>
+            </div>
+            <div style="position: absolute; bottom: 24px; left: 24px; right: 24px;">
+              <div
+                style="display: flex; flex-direction: column; align-items: flex-start; width: fit-content; margin: 0 auto; gap: 6px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <i class="ph ph-x-circle" style="color: #ef4444; font-size: 18px;"></i>
+                  <span style="font-size: var(--size-caption); color: rgba(255,255,255,0.85);">RT60: 1.8s — excessive
+                    reverb</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <i class="ph ph-x-circle" style="color: #ef4444; font-size: 18px;"></i>
+                  <span style="font-size: var(--size-caption); color: rgba(255,255,255,0.85);">Flutter echo on all
+                    surfaces</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <i class="ph ph-x-circle" style="color: #ef4444; font-size: 18px;"></i>
+                  <span style="font-size: var(--size-caption); color: rgba(255,255,255,0.85);">Low-end buildup in
+                    corners</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- After -->
+          <div style="position: relative;">
+            <img src="assets/images/room-after.jpg" alt="After acoustic treatment">
+            <div
+              style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);">
+            </div>
+            <div
+              style="position: absolute; top: 20px; left: 20px; background: var(--color-primary); border-radius: 100px; padding: 6px 16px;">
+              <span
+                style="font-family: var(--font-mono); font-size: var(--size-caption); color: #fff; letter-spacing: 1px; text-transform: uppercase;">After</span>
+            </div>
+            <div style="position: absolute; bottom: 24px; left: 24px; right: 24px;">
+              <div
+                style="display: flex; flex-direction: column; align-items: flex-start; width: fit-content; margin: 0 auto; gap: 6px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <i class="ph ph-check-circle" style="color: #22c55e; font-size: 18px;"></i>
+                  <span style="font-size: var(--size-caption); color: rgba(255,255,255,0.85);">RT60: 0.3s — studio
+                    accurate</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <i class="ph ph-check-circle" style="color: #22c55e; font-size: 18px;"></i>
+                  <span style="font-size: var(--size-caption); color: rgba(255,255,255,0.85);">Zero flutter echo
+                    detected</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <i class="ph ph-check-circle" style="color: #22c55e; font-size: 18px;"></i>
+                  <span style="font-size: var(--size-caption); color: rgba(255,255,255,0.85);">Bass traps eliminate
+                    buildup</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom CTA -->
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="case-studies.html" class="btn btn-outline">
+            <i class="ph ph-folder-open" style="margin-right: 8px;"></i> See Full Case Studies
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing-section">
+      <div class="container">
+
+        <div class="section-header">
+          <h2>Transparent Pricing Tiers</h2>
+          <p>Every project is unique, but our packages give you a clear starting point. All plans include a free
+            acoustic assessment.</p>
+        </div>
+
+        <div class="pricing-grid">
+
+          <!-- STARTER -->
+          <div
+            style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 40px 32px; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+            <div>
+              <div
+                style="font-family: var(--font-mono); font-size: var(--size-caption); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                Starter</div>
+              <div
+                style="font-family: var(--font-mono); font-size: var(--size-h2); font-weight: 700; color: var(--color-text); line-height: 1; margin-bottom: 4px;">
+                $2,400</div>
+              <div style="font-size: var(--size-caption); color: var(--color-text-muted); margin-bottom: 24px;">one-time
+                installation</div>
+              <p
+                style="font-size: var(--size-caption); margin-bottom: 32px; border-bottom: 1px solid var(--color-border); padding-bottom: 24px;">
+                Ideal for home studios, podcasting rooms, and small treated spaces up to 200 sq ft.</p>
+              <ul
+                style="list-style: none; padding: 0; margin-bottom: 40px; display: flex; flex-direction: column; gap: 14px;">
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  Free acoustic measurement session
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  Up to 8 broadband absorber panels
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  2 corner bass traps
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  RT60 before & after report
+                </li>
+                <li
+                  style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption); opacity: 0.35;">
+                  <i class="ph ph-x-circle" style="font-size: 18px; flex-shrink: 0;"></i>
+                  3D room modeling
+                </li>
+                <li
+                  style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption); opacity: 0.35;">
+                  <i class="ph ph-x-circle" style="font-size: 18px; flex-shrink: 0;"></i>
+                  Dedicated project engineer
+                </li>
+            </div>
+            <a href="contact.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Get Started</a>
+          </div>
+
+          <div
+            style="background-color: var(--color-primary); border: 1px solid var(--color-primary); border-radius: var(--radius); padding: 40px 32px; position: relative; box-shadow: 0 16px 48px rgba(0,104,184,0.3); display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+            <div
+              style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--color-secondary); color: #fff; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 16px; border-radius: 100px; white-space: nowrap;">
+              Most Popular</div>
+            <div>
+              <div
+                style="font-family: var(--font-mono); font-size: var(--size-caption); color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                Professional</div>
+              <div
+                style="font-family: var(--font-mono); font-size: var(--size-h2); font-weight: 700; color: #fff; line-height: 1; margin-bottom: 4px;">
+                $7,900</div>
+              <div style="font-size: var(--size-caption); color: rgba(255,255,255,0.6); margin-bottom: 24px;">one-time
+                installation</div>
+              <p
+                style="font-size: var(--size-caption); color: rgba(255,255,255,0.8); margin-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 24px;">
+                For recording studios, corporate offices, and spaces up to 800 sq ft requiring certified performance.
+              </p>
+              <ul
+                style="list-style: none; padding: 0; margin-bottom: 40px; display: flex; flex-direction: column; gap: 14px;">
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption); color: #fff;">
+                  <i class="ph ph-check-circle"
+                    style="color: rgba(255,255,255,0.8); font-size: 18px; flex-shrink: 0;"></i>
+                  Everything in Starter
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption); color: #fff;">
+                  <i class="ph ph-check-circle"
+                    style="color: rgba(255,255,255,0.8); font-size: 18px; flex-shrink: 0;"></i>
+                  Full 3D room acoustic modeling
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption); color: #fff;">
+                  <i class="ph ph-check-circle"
+                    style="color: rgba(255,255,255,0.8); font-size: 18px; flex-shrink: 0;"></i>
+                  Up to 24 custom panels + diffusers
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption); color: #fff;">
+                  <i class="ph ph-check-circle"
+                    style="color: rgba(255,255,255,0.8); font-size: 18px; flex-shrink: 0;"></i>
+                  Dedicated project engineer
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption); color: #fff;">
+                  <i class="ph ph-check-circle"
+                    style="color: rgba(255,255,255,0.8); font-size: 18px; flex-shrink: 0;"></i>
+                  ISO 354 certified testing report
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption); color: #fff;">
+                  <i class="ph ph-check-circle"
+                    style="color: rgba(255,255,255,0.8); font-size: 18px; flex-shrink: 0;"></i>
+                  12-month performance warranty
+                </li>
+            </div>
+            <a href="contact.html" class="btn"
+              style="width: 100%; justify-content: center; background-color: #fff; color: var(--color-primary); font-weight: 600;">Get
+              Started</a>
+          </div>
+
+          <!-- ENTERPRISE -->
+          <div
+            style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 40px 32px; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+            <div>
+              <div
+                style="font-family: var(--font-mono); font-size: var(--size-caption); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                Enterprise</div>
+              <div
+                style="font-family: var(--font-mono); font-size: var(--size-h2); font-weight: 700; color: var(--color-text); line-height: 1; margin-bottom: 4px;">
+                Custom</div>
+              <div style="font-size: var(--size-caption); color: var(--color-text-muted); margin-bottom: 24px;">tailored
+                quote</div>
+              <p
+                style="font-size: var(--size-caption); margin-bottom: 32px; border-bottom: 1px solid var(--color-border); padding-bottom: 24px;">
+                For large-scale commercial builds, broadcast facilities, and multi-room installations with no ceiling on
+                scope.</p>
+              <ul
+                style="list-style: none; padding: 0; margin-bottom: 40px; display: flex; flex-direction: column; gap: 14px;">
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  Everything in Professional
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  Unlimited rooms & sq footage
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  On-site resident engineer
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  Priority scheduling & support
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  5-year performance guarantee
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: var(--size-caption);">
+                  <i class="ph ph-check-circle"
+                    style="color: var(--color-primary); font-size: 18px; flex-shrink: 0;"></i>
+                  Custom NDA & compliance docs
+                </li>
+            </div>
+            <a href="contact.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Contact
+              Sales</a>
+          </div>
+
+        </div>
+
+        <!-- Footer note -->
+        <p style="text-align: center; margin-top: 32px; font-size: var(--size-caption);">
+          All prices are starting points. Final quote depends on room size, material selection, and installation
+          complexity.
+          <a href="contact.html" style="color: var(--color-primary);">Book your free assessment →</a>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- SOUNDPROOFING TYPES SECTION -->
+    <section class="soundproofing-section" style="background-color: var(--color-surface);">
+      <div class="container">
+
+        <div class="section-header">
+          <h2>Soundproofing Solutions for Every Space</h2>
+          <p>
+            From home theaters to industrial facilities, our engineered systems are
+            tailored to eliminate unwanted noise and improve acoustic performance.
+          </p>
+        </div>
+
+        <div class="card-grid">
+
+          <!-- Card 1 -->
+          <article class="card" style="padding:0; overflow:hidden;">
+            <img src="assets/images/soundproof-wall-systems.jpg" alt="Soundproof Wall Systems"
+              style="width:100%; height:240px; object-fit:cover;">
+
+            <div style="padding:32px;">
+              <span class="badge badge-primary">Residential</span>
+
+              <h3 style="margin-top:16px;">Wall & Room Isolation</h3>
+
+              <p>
+                Advanced multi-layer wall assemblies designed to block airborne
+                noise between rooms, apartments, studios, and home theaters.
+              </p>
+
+              <a href="services.html" class="btn btn-outline">
+                Learn More
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card" style="padding:0; overflow:hidden;">
+            <img src="assets/images/acoustic-ceiling-treatment.jpg" alt="Acoustic Ceiling Treatment"
+              style="width:100%; height:240px; object-fit:cover;">
+
+            <div style="padding:32px;">
+              <span class="badge badge-secondary">Commercial</span>
+
+              <h3 style="margin-top:16px;">Ceiling & Office Acoustics</h3>
+
+              <p>
+                Reduce reverberation and speech distractions in conference rooms,
+                offices, classrooms, and collaborative workspaces.
+              </p>
+
+              <a href="services.html" class="btn btn-outline">
+                Learn More
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" style="padding:0; overflow:hidden;">
+            <img src="assets/images/industrial-noise-control.jpg" alt="Industrial Noise Control"
+              style="width:100%; height:240px; object-fit:cover;">
+
+            <div style="padding:32px;">
+              <span class="badge badge-primary">Industrial</span>
+
+              <h3 style="margin-top:16px;">Machine Noise Control</h3>
+
+              <p>
+                Custom acoustic enclosures, barriers, and vibration isolation
+                systems for factories, generators, and heavy equipment.
+              </p>
+
+              <a href="services.html" class="btn btn-outline">
+                Learn More
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- CTA SECTION -->
+    <section class="cta"
+      style="background-color: var(--color-primary); color: #fff; text-align: center; padding-block: calc(var(--spacing-base) * 16);">
+      <div class="container">
+        <h2 style="color: #fff;">Ready for reduce noise ?</h2>
+        <p style="color: rgba(255,255,255,0.8); max-width: 600px; margin-inline: auto; margin-block-end: 32px;">Contact
+          us today to schedule a comprehensive acoustic measurement and custom treatment plan for your space.</p>
+        <a href="contact.html" class="btn cta-btn">Get Your Free Acoustic Assessment</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="ph ph-waves"></i> AcoustiCore
+          </div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space. We provide industrial-precision
+            sound insulation and acoustic treatments.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Recording Studios</a></li>
+            <li><a href="services.html">Corporate Offices</a></li>
+            <li><a href="services.html">Home Theaters</a></li>
+            <li><a href="services.html">Industrial Noise Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Acoustic Panels</a></li>
+            <li><a href="products.html">Diffusers</a></li>
+            <li><a href="products.html">Bass Traps</a></li>
+            <li><a href="products.html">Ceiling Baffles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AcoustiCore. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Stagger text script
+    const title = "Mastering the Science of Sound.";
+    const titleEl = document.getElementById('hero-title');
+    title.split(' ').forEach((word, i) => {
+      const span = document.createElement('span');
+      span.textContent = word + ' ';
+      span.style.animationDelay = (i * 0.1) + 's';
+      titleEl.appendChild(span);
+    });
+
+    // Stats counter animation on scroll
+    const stats = document.querySelectorAll('.stat-number');
+    let animated = false;
+
+    window.addEventListener('scroll', () => {
+      if (animated) return;
+      const section = document.querySelector('.stats-section');
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        animated = true;
+        stats.forEach(stat => {
+          const target = +stat.getAttribute('data-target');
+          const suffix = stat.getAttribute('data-suffix') || '';
+          let current = 0;
+          const inc = target / 50;
+          const timer = setInterval(() => {
+            current += inc;
+            if (current >= target) {
+              clearInterval(timer);
+              stat.innerText = target + suffix + (target === 500 ? '+' : '');
+            } else {
+              stat.innerText = Math.floor(current) + suffix + (target === 500 ? '+' : '');
+            }
+          }, 30);
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

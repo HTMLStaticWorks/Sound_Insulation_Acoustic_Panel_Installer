@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taming Low Frequencies | AcoustiCore Blog</title>
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  
+  <style>
+    .blog-header {
+      text-align: center;
+      padding-block: calc(var(--spacing-base) * 12);
+      background-color: var(--color-surface);
+    }
+    .blog-hero-img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      margin-top: -64px;
+      position: relative;
+      z-index: 10;
+      box-shadow: var(--shadow);
+    }
+    .blog-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding-top: calc(var(--spacing-base) * 6);
+    }
+    .blog-content h2 {
+      margin-top: 48px;
+    }
+    .blog-content p {
+      font-size: 1.125rem;
+    }
+    .blog-meta-single {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: var(--color-text-muted);
+      font-size: var(--size-caption);
+      margin-bottom: 24px;
+    }
+    .blog-tag {
+      color: var(--color-primary);
+      font-weight: var(--weight-btn);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo"><i class="ph ph-waves"></i> AcoustiCore</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+      </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+        <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="blog-header">
+      <div class="container" style="max-width: 800px;">
+        <div class="blog-meta-single">
+          <span class="blog-tag">Recording Studios</span>
+          <span>Oct 12, 2024</span>
+          <span>By Michael T.</span>
+        </div>
+        <h1>Taming Low Frequencies in Small Rooms</h1>
+      </div>
+    </section>
+
+    <div class="container">
+      <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80" alt="Studio Control Room" class="blog-hero-img">
+    </div>
+
+    <section>
+      <div class="container blog-content">
+        <p class="lead">If you've ever tried to mix a bass-heavy track in a spare bedroom, you know the struggle. The kick drum either completely vanishes, or it builds up into a muddy roar that masks everything else in the mix.</p>
+        
+        <p>This phenomenon is caused by room modes—standing waves that occur when the dimensions of a room are equal to, or multiples of, the half-wavelength of a sound wave. In small rooms, these modes are spread far apart in the low-frequency spectrum, causing massive peaks and nulls at specific listening positions.</p>
+        
+        <h2>The Myth of "Acoustic Foam"</h2>
+        <p>Many beginners attempt to solve this by covering their walls in cheap polyurethane foam. While this will kill the high-frequency flutter echo (making the room sound "dead" when you clap your hands), it does absolutely nothing below 500Hz. The result is a room that sounds muddy, boomy, and completely unbalanced.</p>
+        
+        <h2>Proper Bass Trapping</h2>
+        <p>To control low frequencies, you need mass, depth, and the correct placement. Sound waves have the highest pressure buildup in the corners of a room (where boundaries intersect). Therefore, the most efficient place to put low-frequency absorption is straddling the corners.</p>
+        
+        <div style="background-color: var(--color-surface); padding: 24px; border-left: 4px solid var(--color-primary); margin: 32px 0;">
+          <strong>AcoustiCore Tip:</strong> Don't just treat the vertical corners. The tri-corners (where two walls meet the ceiling or floor) are areas of even higher pressure buildup.
+        </div>
+        
+        <p>Our ProCore Absorber panels, particularly the 4" thick variations with a small air gap behind them, are highly effective down to 125Hz. For issues below 80Hz, specialized tuned membrane traps or massive corner chunks are often required.</p>
+        
+        <div style="margin-top: 64px; border-top: 1px solid var(--color-border); padding-top: 32px;">
+          <a href="blog.html" class="btn btn-outline"><i class="ph ph-arrow-left" style="margin-right: 8px;"></i> Back to Blog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo"><i class="ph ph-waves"></i> AcoustiCore</div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space.</p>
+          <div class="social-icons">
+            <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <!-- Simplified footer for thought speed, actual UI should be full -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2025 AcoustiCore. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

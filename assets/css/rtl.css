@@ -1,0 +1,44 @@
+/* RTL Overrides for AcoustiCore */
+
+html[dir="rtl"] {
+  /* Ensure overall text aligns correctly for RTL if not caught by logical properties */
+  text-align: right;
+}
+
+html[dir="rtl"] .spec-table {
+  text-align: right;
+}
+
+html[dir="rtl"] .spec-table td {
+  text-align: left; /* Keep numbers left-aligned in RTL or tabular nums look better */
+}
+
+/* Flip Phosphor icons that are directional */
+html[dir="rtl"] .ph-arrow-right {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .ph-caret-right {
+  transform: scaleX(-1);
+}
+
+/* The AcoustiCore wordmark flips direction */
+html[dir="rtl"] .nav-logo {
+  flex-direction: row-reverse;
+}
+
+/* For DB charts later, we ensure they start from the right */
+html[dir="rtl"] .db-bar {
+  transform-origin: right center;
+}
+
+/* Align form icons or validation messages */
+html[dir="rtl"] .form-error {
+  text-align: right;
+}
+
+/* Any Leaflet map controls will automatically adapt if we include rtl plugin, 
+   or we can flip specific Leaflet controls here if needed */
+html[dir="rtl"] .leaflet-control-container {
+  /* custom map rtl fixes */
+}

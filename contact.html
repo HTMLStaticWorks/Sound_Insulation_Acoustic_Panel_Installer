@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | AcoustiCore</title>
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--spacing-base) * 8);
+      align-items: start;
+    }
+    .contact-info {
+      background-color: var(--color-surface);
+      padding: calc(var(--spacing-base) * 6);
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+      text-align: center;
+    }
+    .contact-method {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .contact-method i {
+      font-size: 24px;
+      color: var(--color-primary);
+    }
+    .map-container {
+      margin-top: 32px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 300px;
+      border: 1px solid var(--color-border);
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    
+    @media (max-width: 768px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 360px) {
+      .contact-layout {
+        text-align: center;
+      }
+      .contact-method {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .contact-method i {
+        margin-top: 0;
+        margin-bottom: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="ph ph-waves"></i> AcoustiCore
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+      </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+        <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="page-header" style="background-color: var(--color-surface); text-align: center; padding-block: calc(var(--spacing-base) * 12);">
+      <div class="container">
+        <h1>Schedule an Assessment</h1>
+        <p class="lead" style="max-width: 600px; margin: 0 auto;">Connect with our acoustic engineers to discuss your project requirements.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container contact-layout">
+        
+        <!-- Contact Form -->
+        <div>
+          <div style="text-align: center; margin-bottom: 24px;">
+            <h2>Get in Touch</h2>
+            <p style="margin-bottom: 0;">Fill out the form below and an engineer will respond within 24 hours.</p>
+          </div>
+          
+          <form class="validate-form" action="https://formspree.io/f/placeholder" method="POST" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="name">Full Name *</label>
+              <input type="text" id="name" name="name" class="form-control" required placeholder="John Doe">
+              <span class="form-error">Please enter your name.</span>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address *</label>
+              <input type="email" id="email" name="email" class="form-control" required placeholder="john@example.com">
+              <span class="form-error">Please enter a valid email address.</span>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="(555) 123-4567">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="space_type">Space Type *</label>
+              <select id="space_type" name="space_type" class="form-control" required>
+                <option value="">Select a space type...</option>
+                <option value="Recording Studio">Recording Studio</option>
+                <option value="Corporate Office">Corporate Office</option>
+                <option value="Home Theater">Home Theater</option>
+                <option value="Industrial Facility">Industrial Facility</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="form-error">Please select a space type.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="room_size">Estimated Room Size (sq ft)</label>
+              <input type="number" id="room_size" name="room_size" class="form-control" placeholder="e.g. 500">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="message">Project Details *</label>
+              <textarea id="message" name="message" class="form-control" rows="5" required placeholder="Describe your acoustic challenges..."></textarea>
+              <span class="form-error">Please provide project details.</span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+          </form>
+        </div>
+        
+        <!-- Contact Information -->
+        <div class="contact-info">
+          <h3 style="margin-bottom: 32px;">Direct Contact</h3>
+          
+          <div class="contact-method">
+            <i class="ph ph-map-pin"></i>
+            <div>
+              <h4 style="font-size: var(--size-label); margin-bottom: 4px;">Headquarters</h4>
+              <p style="margin-bottom: 0;">1024 Frequency Way<br>Suite 400<br>Seattle, WA 98101</p>
+            </div>
+          </div>
+          
+          <div class="contact-method">
+            <i class="ph ph-phone"></i>
+            <div>
+              <h4 style="font-size: var(--size-label); margin-bottom: 4px;">Phone</h4>
+              <p style="margin-bottom: 0; font-family: var(--font-mono);">+1 (800) 555-0199</p>
+            </div>
+          </div>
+          
+          <div class="contact-method">
+            <i class="ph ph-envelope"></i>
+            <div>
+              <h4 style="font-size: var(--size-label); margin-bottom: 4px;">Email</h4>
+              <p style="margin-bottom: 0;">engineers@acousticore.com</p>
+            </div>
+          </div>
+          
+          <div class="contact-socials">
+            <h4 style="font-size: var(--size-label); margin-bottom: 12px;">Follow Us</h4>
+            <div class="contact-socials-list">
+              <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+              <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+              <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+              <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+            </div>
+          </div>
+          
+          <div class="map-container">
+            <!-- Google Maps iframe -->
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2689.5073145459384!2d-122.349277384369!3d47.6205062791855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5490151f4ed5b7f9%3A0x902c672b1c15f4e!2sSpace%20Needle!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="ph ph-waves"></i> AcoustiCore
+          </div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space. We provide industrial-precision sound insulation and acoustic treatments.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Recording Studios</a></li>
+            <li><a href="services.html">Corporate Offices</a></li>
+            <li><a href="services.html">Home Theaters</a></li>
+            <li><a href="services.html">Industrial Noise Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Acoustic Panels</a></li>
+            <li><a href="products.html">Diffusers</a></li>
+            <li><a href="products.html">Bass Traps</a></li>
+            <li><a href="products.html">Ceiling Baffles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AcoustiCore. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

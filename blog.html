@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acoustic Insights | AcoustiCore Blog</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <style>
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: calc(var(--spacing-base) * 4);
+    }
+
+    @media (min-width: 768px) {
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .blog-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .blog-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .blog-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .blog-card-content {
+      padding: calc(var(--spacing-base) * 3);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .blog-meta {
+      font-size: var(--size-caption);
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .blog-tag {
+      color: var(--color-primary);
+      font-weight: var(--weight-btn);
+      text-decoration: none;
+    }
+
+    .blog-tag:hover {
+      text-decoration: underline;
+    }
+
+    .blog-card h3 {
+      font-size: var(--size-lead);
+      margin-bottom: 12px;
+    }
+
+    .blog-card h3 a {
+      color: var(--color-text);
+    }
+
+    .blog-card-content h3 a:hover {
+      color: var(--color-primary);
+    }
+
+    .blog-card-content > a {
+      transition: color 0.2s ease;
+    }
+
+    .blog-card-content > a i {
+      transition: transform 0.2s ease;
+    }
+
+    .blog-card-content > a:hover {
+      color: var(--color-secondary) !important;
+      text-decoration: none;
+    }
+
+    .blog-card-content > a:hover i {
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo"><i class="ph ph-waves"></i> AcoustiCore</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+    <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="page-header"
+      style="background-color: var(--color-surface); text-align: center; padding-block: calc(var(--spacing-base) * 12);">
+      <div class="container">
+        <h1>Acoustic Insights</h1>
+        <p class="lead" style="max-width: 600px; margin: 0 auto;">Industry news, technical guides, and acoustic design
+          theories.</p>
+
+        <div style="margin-top: 32px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="#" class="btn btn-outline" style="padding: 8px 16px; font-size: var(--size-caption);">All</a>
+          <a href="#" class="btn btn-outline" style="padding: 8px 16px; font-size: var(--size-caption);">Recording
+            Studios</a>
+          <a href="#" class="btn btn-outline" style="padding: 8px 16px; font-size: var(--size-caption);">Offices</a>
+          <a href="#" class="btn btn-outline" style="padding: 8px 16px; font-size: var(--size-caption);">Home
+            Theaters</a>
+          <a href="#" class="btn btn-outline" style="padding: 8px 16px; font-size: var(--size-caption);">Technical
+            Guides</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="blog-grid">
+
+          <!-- Blog 1 -->
+          <article class="blog-card">
+            <a href="blog-single.html">
+              <img src="assets/images/blog-low-freq.jpg" alt="Studio" class="blog-card-img">
+            </a>
+            <div class="blog-card-content">
+              <div class="blog-meta">
+                <a href="#" class="blog-tag">Recording Studios</a>
+                <span>Oct 12, 2024 • Michael T.</span>
+              </div>
+              <h3><a href="blog-single.html">Taming Low Frequencies in Small Rooms</a></h3>
+              <p style="font-size: var(--size-caption); margin-bottom: 24px;">A technical deep dive into calculating
+                room modes and properly placing broadband bass traps.</p>
+              <a href="blog-single.html"
+                style="margin-top: auto; color: var(--color-primary); font-weight: var(--weight-btn); display: flex; align-items: center; gap: 8px; justify-content: center;">Read
+                Article <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <!-- Blog 2 -->
+          <article class="blog-card">
+            <a href="blog-single.html">
+              <img src="assets/images/blog-open-plan.jpg" alt="Office" class="blog-card-img">
+            </a>
+            <div class="blog-card-content">
+              <div class="blog-meta">
+                <a href="#" class="blog-tag">Offices</a>
+                <span>Sep 28, 2024 • Sarah K.</span>
+              </div>
+              <h3><a href="blog-single.html">The ABCs of Open Plan Acoustics</a></h3>
+              <p style="font-size: var(--size-caption); margin-bottom: 24px;">Absorb, Block, and Cover. Why you need all
+                three to achieve acceptable speech privacy.</p>
+              <a href="blog-single.html"
+                style="margin-top: auto; color: var(--color-primary); font-weight: var(--weight-btn); display: flex; align-items: center; gap: 8px; justify-content: center;">Read
+                Article <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <!-- Blog 3 -->
+          <article class="blog-card">
+            <a href="blog-single.html">
+              <img src="assets/images/blog-atmos.jpg" alt="Theater" class="blog-card-img">
+            </a>
+            <div class="blog-card-content">
+              <div class="blog-meta">
+                <a href="#" class="blog-tag">Home Theaters</a>
+                <span>Sep 15, 2024 • James L.</span>
+              </div>
+              <h3><a href="blog-single.html">Atmos Optimization Secrets</a></h3>
+              <p style="font-size: var(--size-caption); margin-bottom: 24px;">How to treat your ceiling for Dolby Atmos
+                without ruining the top-end frequency response.</p>
+              <a href="blog-single.html"
+                style="margin-top: auto; color: var(--color-primary); font-weight: var(--weight-btn); display: flex; align-items: center; gap: 8px; justify-content: center;">Read
+                Article <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <!-- Blog 4 -->
+          <article class="blog-card">
+            <a href="blog-single.html">
+              <img src="assets/images/blog-diffusers.jpg" alt="Diffusers" class="blog-card-img">
+            </a>
+            <div class="blog-card-content">
+              <div class="blog-meta">
+                <a href="#" class="blog-tag">Products</a>
+                <span>Aug 30, 2024 • Michael T.</span>
+              </div>
+              <h3><a href="blog-single.html">Diffusers vs Absorbers: When to Use Which</a></h3>
+              <p style="font-size: var(--size-caption); margin-bottom: 24px;">The most common acoustic treatment mistake
+                is over-absorbing. Learn when diffusion is the smarter choice.</p>
+              <a href="blog-single.html"
+                style="margin-top: auto; color: var(--color-primary); font-weight: var(--weight-btn); display: flex; align-items: center; gap: 8px; justify-content: center;">Read
+                Article <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <!-- Blog 5 -->
+          <article class="blog-card">
+            <a href="blog-single.html">
+              <img src="assets/images/blog-soundproofing.jpg" alt="Soundproofing" class="blog-card-img">
+            </a>
+            <div class="blog-card-content">
+              <div class="blog-meta">
+                <a href="#" class="blog-tag">Soundproofing</a>
+                <span>Aug 14, 2024 • Sarah K.</span>
+              </div>
+              <h3><a href="blog-single.html">Mass vs Decoupling: The Two Laws of Soundproofing</a></h3>
+              <p style="font-size: var(--size-caption); margin-bottom: 24px;">Understanding why adding mass alone rarely
+                works, and how resilient channels change everything.</p>
+              <a href="blog-single.html"
+                style="margin-top: auto; color: var(--color-primary); font-weight: var(--weight-btn); display: flex; align-items: center; gap: 8px; justify-content: center;">Read
+                Article <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <!-- Blog 6 -->
+          <article class="blog-card">
+            <a href="blog-single.html">
+              <img src="assets/images/blog-rt60.jpg" alt="RT60 Measurement" class="blog-card-img">
+            </a>
+            <div class="blog-card-content">
+              <div class="blog-meta">
+                <a href="#" class="blog-tag">Technical</a>
+                <span>Jul 28, 2024 • James L.</span>
+              </div>
+              <h3><a href="blog-single.html">How to Measure RT60 in Your Room for Free</a></h3>
+              <p style="font-size: var(--size-caption); margin-bottom: 24px;">A step-by-step guide to measuring your
+                room's decay time using only a laptop and a free impulse response tool.</p>
+              <a href="blog-single.html"
+                style="margin-top: auto; color: var(--color-primary); font-weight: var(--weight-btn); display: flex; align-items: center; gap: 8px; justify-content: center;">Read
+                Article <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Blog FAQs</h2>
+          <p>Common questions about our acoustic publications and resources.</p>
+        </div>
+        <div class="faq-container">
+          
+          <details class="faq-item" open>
+            <summary class="faq-summary">How often do you publish new articles?</summary>
+            <div class="faq-content">
+              <p>We publish technical deep-dives, industry news, and product guides bi-weekly. Our goal is to make room acoustics and sound transmission physics accessible to builders, designers, and studio owners alike.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Can I request a specific topic for a future blog post?</summary>
+            <div class="faq-content">
+              <p>Absolutely! We value feedback from our community. If you have a specific question about room treatment, studio design, or soundproofing methods, reach out through our contact page with your request.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Are these articles peer-reviewed or based on industry standards?</summary>
+            <div class="faq-content">
+              <p>Yes, every article is written by our senior acoustical engineers and references established testing standards such as ASTM C423 (sound absorption), ASTM E90 (sound transmission loss), and ISO guidelines.</p>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="ph ph-waves"></i> AcoustiCore
+          </div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space. We provide industrial-precision
+            sound insulation and acoustic treatments.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Recording Studios</a></li>
+            <li><a href="services.html">Corporate Offices</a></li>
+            <li><a href="services.html">Home Theaters</a></li>
+            <li><a href="services.html">Industrial Noise Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Acoustic Panels</a></li>
+            <li><a href="products.html">Diffusers</a></li>
+            <li><a href="products.html">Bass Traps</a></li>
+            <li><a href="products.html">Ceiling Baffles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AcoustiCore. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

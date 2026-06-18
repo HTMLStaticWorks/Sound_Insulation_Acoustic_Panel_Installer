@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | AcoustiCore</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <style>
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--spacing-base) * 8);
+    }
+
+    .product-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--spacing-base) * 6);
+      align-items: start;
+      background-color: var(--color-surface);
+      padding: calc(var(--spacing-base) * 4);
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+    }
+
+    .product-image {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .db-chart-container {
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+
+    .db-bar-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .db-label {
+      width: 60px;
+      font-family: var(--font-mono);
+      font-size: var(--size-caption);
+      color: var(--color-text-muted);
+    }
+
+    .db-bar-track {
+      flex: 1;
+      height: 16px;
+      background-color: var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 0 16px;
+    }
+
+    .db-bar {
+      height: 100%;
+      background-color: var(--color-primary);
+      border-radius: var(--radius);
+    }
+
+    .db-value {
+      width: 40px;
+      font-family: var(--font-mono);
+      font-size: var(--size-caption);
+      color: var(--color-text);
+      text-align: right;
+    }
+
+    .filters {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .product-row {
+        grid-template-columns: 1fr;
+      }
+
+      .db-label {
+        width: 45px;
+      }
+
+      .db-bar-track {
+        margin: 0 8px;
+      }
+    }
+
+    .product-row .btn-secondary {
+      display: flex;
+      width: fit-content;
+      margin-inline: auto;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="ph ph-waves"></i> AcoustiCore
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Services</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+    <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="page-header"
+      style="background-color: var(--color-surface); text-align: center; padding-block: calc(var(--spacing-base) * 12);">
+      <div class="container">
+        <h1>Acoustic Products</h1>
+        <p class="lead" style="max-width: 600px; margin: 0 auto;">High-performance panels, diffusers, and bass traps
+          engineered for measurable results.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <div class="filters">
+          <select class="form-control" style="width: auto;">
+            <option>Space Type (All)</option>
+            <option>Recording Studio</option>
+            <option>Corporate Office</option>
+            <option>Home Theater</option>
+          </select>
+          <select class="form-control" style="width: auto;">
+            <option>Panel Type (All)</option>
+            <option>Absorbers</option>
+            <option>Diffusers</option>
+            <option>Bass Traps</option>
+            <option>Ceiling Baffles</option>
+          </select>
+          <select class="form-control" style="width: auto;">
+            <option>NRC Range (All)</option>
+            <option>&gt; 0.80</option>
+            <option>&gt; 0.90</option>
+            <option>&gt; 1.00 (Sabins)</option>
+          </select>
+        </div>
+
+        <!-- Product 1 -->
+        <div class="product-row">
+          <div>
+            <img src="assets/images/product-procore-absorber.jpg" alt="ProCore Absorber" class="product-image">
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <h2>ProCore Absorber</h2>
+              <span class="badge badge-primary">Absorber</span>
+            </div>
+            <p>Fabric-wrapped high-density fiberglass panel designed for maximum broadband absorption down to 125Hz.
+              Ideal for early reflection points in studios and reducing reverb time in corporate offices.</p>
+
+            <div class="spec-wrapper">
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th>NRC Rating</th>
+                    <td>0.95</td>
+                  </tr>
+                  <tr>
+                    <th>STC Rating</th>
+                    <td>N/A</td>
+                  </tr>
+                  <tr>
+                    <th>Thickness</th>
+                    <td>2" (50mm)</td>
+                  </tr>
+                  <tr>
+                    <th>Fire Rating</th>
+                    <td>Class A (ASTM E84)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Product 
+            <div class="db-chart-container">
+              <h4 style="font-size: var(--size-label); margin-bottom: 12px;">Absorption Coefficients (Hz)</h4>
+              <div class="db-bar-row">
+                <div class="db-label">125Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 45%;"></div>
+                </div>
+                <div class="db-value">0.45</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">250Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 85%;"></div>
+                </div>
+                <div class="db-value">0.85</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">500Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 100%;"></div>
+                </div>
+                <div class="db-value">1.10</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">1000Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 95%;"></div>
+                </div>
+                <div class="db-value">1.05</div>
+              </div>
+            </div>1 -->
+
+            <a href="#" class="btn btn-secondary"><i class="ph ph-download-simple" style="margin-right: 8px;"></i>
+              Download Spec Sheet</a>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-row">
+          <div>
+            <img src="assets/images/product-qrd-diffuser.jpg" alt="QRD-7 Diffuser" class="product-image">
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <h2>QRD-7 Diffuser</h2>
+              <span class="badge badge-primary">Diffuser</span>
+            </div>
+            <p>Mathematical quadratic residue diffuser built from solid hardwoods. Designed to break up standing waves
+              and flutter echo without removing acoustic energy from the room.</p>
+
+            <div class="spec-wrapper">
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th>NRC Rating</th>
+                    <td>0.20</td>
+                  </tr>
+                  <tr>
+                    <th>Diffusion Range</th>
+                    <td>400Hz - 4kHz</td>
+                  </tr>
+                  <tr>
+                    <th>Thickness</th>
+                    <td>6" (150mm)</td>
+                  </tr>
+                  <tr>
+                    <th>Fire Rating</th>
+                    <td>Class C</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Product
+            <div class="db-chart-container">
+              <h4 style="font-size: var(--size-label); margin-bottom: 12px;">Scattering Coefficients (Hz)</h4>
+              <div class="db-bar-row">
+                <div class="db-label">250Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 30%;"></div>
+                </div>
+                <div class="db-value">0.30</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">500Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 75%;"></div>
+                </div>
+                <div class="db-value">0.75</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">1000Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 95%;"></div>
+                </div>
+                <div class="db-value">0.95</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">4000Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 85%;"></div>
+                </div>
+                <div class="db-value">0.85</div>
+              </div>
+            </div> 2 -->
+
+            <a href="#" class="btn btn-secondary"><i class="ph ph-download-simple" style="margin-right: 8px;"></i>
+              Download Spec Sheet</a>
+          </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-row">
+          <div>
+            <img src="assets/images/product-bass-trap.jpg" alt="CornerLock Bass Trap" class="product-image">
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <h2>CornerLock Bass Trap</h2>
+              <span class="badge badge-primary">Bass Trap</span>
+            </div>
+            <p>Triangular floor-to-ceiling corner absorber packed with high-density rockwool core. Targets the
+              40Hz–250Hz low-frequency buildup that causes muddy bass response and modal ringing in small rooms.</p>
+
+            <div class="spec-wrapper">
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th>NRC Rating</th>
+                    <td>1.05</td>
+                  </tr>
+                  <tr>
+                    <th>Freq. Range</th>
+                    <td>40Hz – 250Hz</td>
+                  </tr>
+                  <tr>
+                    <th>Thickness</th>
+                    <td>4" (100mm)</td>
+                  </tr>
+                  <tr>
+                    <th>Fire Rating</th>
+                    <td>Class A (ASTM E84)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Product
+            <div class="db-chart-container">
+              <h4 style="font-size: var(--size-label); margin-bottom: 12px;">Absorption Coefficients (Hz)</h4>
+              <div class="db-bar-row">
+                <div class="db-label">63Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 55%;"></div>
+                </div>
+                <div class="db-value">0.55</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">125Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 80%;"></div>
+                </div>
+                <div class="db-value">0.80</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">250Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 100%;"></div>
+                </div>
+                <div class="db-value">1.05</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">500Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 98%;"></div>
+                </div>
+                <div class="db-value">0.98</div>
+              </div>
+            </div> 3 -->
+
+            <a href="#" class="btn btn-secondary"><i class="ph ph-download-simple" style="margin-right: 8px;"></i>
+              Download Spec Sheet</a>
+          </div>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-row">
+          <div>
+            <img src="assets/images/product-ceiling-baffle.jpg" alt="AirFloat Ceiling Baffle" class="product-image">
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <h2>AirFloat Ceiling Baffle</h2>
+              <span class="badge badge-primary">Ceiling Baffle</span>
+            </div>
+            <p>Vertically suspended ceiling baffle engineered for large open spaces such as offices, gyms, and atriums.
+              Treated on both faces to maximize effective absorption area without consuming wall space.</p>
+
+            <div class="spec-wrapper">
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th>NRC Rating</th>
+                    <td>1.05 (Sabins)</td>
+                  </tr>
+                  <tr>
+                    <th>Dimensions</th>
+                    <td>48" × 24" × 2"</td>
+                  </tr>
+                  <tr>
+                    <th>Mounting</th>
+                    <td>Suspended wire grid</td>
+                  </tr>
+                  <tr>
+                    <th>Fire Rating</th>
+                    <td>Class A (ASTM E84)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Product
+            <div class="db-chart-container">
+              <h4 style="font-size: var(--size-label); margin-bottom: 12px;">Absorption Coefficients (Hz)</h4>
+              <div class="db-bar-row">
+                <div class="db-label">125Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 35%;"></div>
+                </div>
+                <div class="db-value">0.35</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">250Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 70%;"></div>
+                </div>
+                <div class="db-value">0.70</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">500Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 100%;"></div>
+                </div>
+                <div class="db-value">1.05</div>
+              </div>
+              <div class="db-bar-row">
+                <div class="db-label">1000Hz</div>
+                <div class="db-bar-track">
+                  <div class="db-bar" style="width: 98%;"></div>
+                </div>
+                <div class="db-value">1.02</div>
+              </div>
+            </div> 4 -->
+
+            <a href="#" class="btn btn-secondary"><i class="ph ph-download-simple" style="margin-right: 8px;"></i>
+              Download Spec Sheet</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Product FAQs</h2>
+          <p>Everything you need to know about our high-performance acoustic treatments.</p>
+        </div>
+        <div class="faq-container">
+
+          <details class="faq-item" open>
+            <summary class="faq-summary">What is the difference between sound absorption and soundproofing?</summary>
+            <div class="faq-content">
+              <p>Sound absorption (using panels like ProCore) reduces echo and reverberation inside a room, improving
+                speech clarity and recording quality. Soundproofing blocks sound from entering or leaving a room
+                entirely, requiring heavy wall construction, barrier sheets, and isolation channels.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">How many panels do I need for my room?</summary>
+            <div class="faq-content">
+              <p>Typically, treating 20% to 40% of the wall surface area is sufficient for most rooms. Recording studios
+                and tracking rooms require higher coverage (35-45%), while home theaters and offices usually require
+                less (20-30%). We offer a free assessment to calculate the exact count.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Are these acoustic panels fire-rated?</summary>
+            <div class="faq-content">
+              <p>Yes, our flagship ProCore panels are Class A fire-rated in accordance with ASTM E84 testing standards,
+                making them completely safe for commercial installations, schools, recording studios, and residential
+                spaces.</p>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="ph ph-waves"></i> AcoustiCore
+          </div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space. We provide industrial-precision
+            sound insulation and acoustic treatments.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Recording Studios</a></li>
+            <li><a href="services.html">Corporate Offices</a></li>
+            <li><a href="services.html">Home Theaters</a></li>
+            <li><a href="services.html">Industrial Noise Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Acoustic Panels</a></li>
+            <li><a href="products.html">Diffusers</a></li>
+            <li><a href="products.html">Bass Traps</a></li>
+            <li><a href="products.html">Ceiling Baffles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AcoustiCore. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

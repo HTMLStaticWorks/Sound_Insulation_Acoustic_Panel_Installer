@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | AcoustiCore</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: var(--color-surface);
+      padding: calc(var(--spacing-base) * 4);
+    }
+
+    .auth-container {
+      background-color: var(--color-bg);
+      padding: calc(var(--spacing-base) * 6);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 450px;
+      border: 1px solid var(--color-border);
+    }
+
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: var(--weight-h3);
+      font-size: var(--size-h3);
+      margin-bottom: 32px;
+      text-decoration: none;
+    }
+    .auth-logo:hover {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .auth-toggles {
+      position: absolute;
+      inset-block-start: 24px;
+      inset-inline-end: 24px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .auth-toggles button {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .auth-toggles button:hover {
+      background-color: var(--color-surface);
+      border-color: var(--color-primary);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        align-items: flex-start;
+        padding-block-start: 80px;
+        padding-block-end: 40px;
+      }
+
+      .auth-toggles {
+        inset-block-start: 16px;
+        inset-inline-end: 16px;
+      }
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 24px 0;
+      color: var(--color-text-muted);
+      font-size: var(--size-caption);
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .auth-divider::not(:empty)::before {
+      margin-right: .25em;
+    }
+
+    .auth-divider::not(:empty)::after {
+      margin-left: .25em;
+    }
+
+    .social-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      color: var(--color-text);
+      font-weight: var(--weight-btn);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background-color: var(--color-surface);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="auth-toggles">
+    <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+    <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+  </div>
+
+  <div class="auth-container">
+    <a href="index.html" class="auth-logo">
+      <i class="ph ph-waves"></i> AcoustiCore
+    </a>
+
+    <h2 style="font-size: var(--size-h4); text-align: center; margin-bottom: 24px;">Create an Account</h2>
+
+    <form class="validate-form" novalidate action="dashboard.html">
+      <div class="form-group">
+        <label class="form-label" for="name">Full Name</label>
+        <input type="text" id="name" name="name" class="form-control" required placeholder="">
+        <span class="form-error">Please enter your name.</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input type="email" id="email" name="email" class="form-control" required placeholder="">
+        <span class="form-error">Please enter a valid email.</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div style="position: relative;">
+          <input type="password" id="password" name="password" class="form-control" required placeholder="••••••••" minlength="8" style="padding-right: 48px; width: 100%;">
+          <button type="button" class="password-toggle" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px; cursor: pointer; color: var(--color-text-muted); display: flex; align-items: center; justify-content: center;" aria-label="Toggle Password Visibility">
+            <i class="ph ph-eye" style="font-size: 20px;"></i>
+          </button>
+        </div>
+        <span class="form-error">Password must be at least 8 characters.</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirm_password">Confirm Password</label>
+        <div style="position: relative;">
+          <input type="password" id="confirm_password" name="confirm_password" class="form-control" required placeholder="••••••••" style="padding-right: 48px; width: 100%;">
+          <button type="button" class="password-toggle" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px; cursor: pointer; color: var(--color-text-muted); display: flex; align-items: center; justify-content: center;" aria-label="Toggle Password Visibility">
+            <i class="ph ph-eye" style="font-size: 20px;"></i>
+          </button>
+        </div>
+        <span class="form-error">Passwords do not match.</span>
+      </div>
+
+      <div class="form-group" style="display: flex; align-items: flex-start; gap: 8px;">
+        <input type="checkbox" id="terms" name="terms" required style="margin-top: 4px;">
+        <label for="terms" style="font-size: var(--size-caption); color: var(--color-text-muted); cursor: pointer;">
+          I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>.
+        </label>
+        <span class="form-error" style="width: 100%; margin-left: -20px; display: none;">You must accept the
+          terms.</span>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">Register</button>
+    </form>
+
+    <div class="auth-divider">OR</div>
+
+    <button class="social-btn">
+      <i class="ph ph-google-logo" style="color: #DB4437; font-size: 20px;"></i> Continue with Google
+    </button>
+    <button class="social-btn">
+      <i class="ph ph-apple-logo" style="color: var(--color-text); font-size: 20px;"></i> Continue with Apple
+    </button>
+
+    <p style="text-align: center; margin-top: 24px; font-size: var(--size-caption);">
+      Already have an account? <a href="login.html">Login</a>
+    </p>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

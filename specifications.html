@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specifications & Data | AcoustiCore</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+    @media (max-width: 768px) {
+      .spec-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        /* Give room for scrollbar */
+      }
+
+      /* Make scrollbar visible and style it */
+      .spec-wrapper::-webkit-scrollbar {
+        height: 8px;
+        display: block;
+      }
+
+      .spec-wrapper::-webkit-scrollbar-track {
+        background: var(--color-surface);
+        border-radius: var(--radius);
+      }
+
+      .spec-wrapper::-webkit-scrollbar-thumb {
+        background: var(--color-primary);
+        border-radius: var(--radius);
+      }
+
+      .spec-wrapper::-webkit-scrollbar-thumb:hover {
+        background: var(--color-secondary);
+      }
+
+      .spec-table {
+        min-width: 750px;
+      }
+    }
+
+    /* Glossary Cards styling & hover effects */
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border-color: var(--color-primary);
+    }
+
+    /* Standards & Certifications Grid & Card styling & hover effects */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .cert-card {
+      display: flex;
+      gap: 16px;
+      padding: 24px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border-color: var(--color-primary);
+    }
+
+    /* Glossary Grid Responsive overrides */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .glossary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .glossary-grid .card:nth-child(3) {
+        grid-column: 1 / span 2;
+        width: 100%;
+        max-width: calc(50% - 12px);
+        margin-inline: auto;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .glossary-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .glossary-grid .card:nth-child(3) {
+        grid-column: auto;
+        max-width: 100%;
+        margin-inline: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="ph ph-waves"></i> AcoustiCore
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="specifications.html" class="active">Specifications</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+    <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="page-header"
+      style="background-color: var(--color-surface); text-align: center; padding-block: calc(var(--spacing-base) * 12);">
+      <div class="container">
+        <h1>Technical Specifications</h1>
+        <p class="lead" style="max-width: 600px; margin: 0 auto;">Master data tables, industry standards, and acoustic
+          terminology.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Master Product Comparison</h2>
+        <p>Lab-verified performance metrics across the AcoustiCore product line.</p>
+
+        <div class="spec-wrapper">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th style="text-align: left;">Product Series</th>
+                <th style="text-align: right;">NRC Rating</th>
+                <th style="text-align: right;">STC Rating</th>
+                <th style="text-align: right;">Avg RT60 Reduction*</th>
+                <th style="text-align: right;">Thickness (in)</th>
+                <th style="text-align: right;">Fire Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th style="text-align: left;">ProCore Absorber 1"</th>
+                <td>0.80</td>
+                <td>-</td>
+                <td>0.4s</td>
+                <td>1.0</td>
+                <td>Class A</td>
+              </tr>
+              <tr>
+                <th style="text-align: left;">ProCore Absorber 2"</th>
+                <td>0.95</td>
+                <td>-</td>
+                <td>0.7s</td>
+                <td>2.0</td>
+                <td>Class A</td>
+              </tr>
+              <tr>
+                <th style="text-align: left;">ProCore Absorber 4"</th>
+                <td>1.15</td>
+                <td>-</td>
+                <td>0.9s</td>
+                <td>4.0</td>
+                <td>Class A</td>
+              </tr>
+              <tr>
+                <th style="text-align: left;">QRD-7 Diffuser</th>
+                <td>0.20</td>
+                <td>-</td>
+                <td>0.1s</td>
+                <td>6.0</td>
+                <td>Class C</td>
+              </tr>
+              <tr>
+                <th style="text-align: left;">Industrial Barrier Plate</th>
+                <td>0.15</td>
+                <td>32</td>
+                <td>-</td>
+                <td>0.5</td>
+                <td>Class A</td>
+              </tr>
+              <tr>
+                <th style="text-align: left;">Suspended Baffles</th>
+                <td>1.05</td>
+                <td>-</td>
+                <td>0.8s</td>
+                <td>2.0</td>
+                <td>Class A</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: var(--size-caption); color: var(--color-text-muted);">* RT60 reduction values are estimates
+          based on a standard 1,000 sq ft room with 20% surface coverage.</p>
+      </div>
+    </section>
+
+    <section style="background-color: var(--color-surface);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Acoustic Glossary</h2>
+        </div>
+
+        <div class="card-grid glossary-grid">
+          <div class="card" style="align-items: flex-start; text-align: left;">
+            <h3 style="text-align: left;">NRC (Noise Reduction Coefficient)</h3>
+            <p style="text-align: left;">A scalar representation of the amount of sound energy absorbed upon striking a
+              particular surface. An NRC of 0 indicates perfect reflection; an NRC of 1 indicates perfect absorption.
+            </p>
+          </div>
+          <div class="card" style="align-items: flex-start; text-align: left;">
+            <h3 style="text-align: left;">STC (Sound Transmission Class)</h3>
+            <p style="text-align: left;">An integer rating of how well a building partition attenuates airborne sound.
+              It is widely used to rate interior partitions, ceilings/floors, doors, and windows.</p>
+          </div>
+          <div class="card" style="align-items: flex-start; text-align: left;">
+            <h3 style="text-align: left;">RT60 (Reverberation Time)</h3>
+            <p style="text-align: left;">The time required for reflections of a direct sound to decay by 60 dB. Shorter
+              RT60 times (0.2s - 0.4s) are desirable for control rooms, while longer times are suited for concert halls.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Standards & Certifications</h2>
+        <p style="margin-bottom: 32px;">All AcoustiCore products and testing methodologies comply with the following
+          international standards:</p>
+
+        <div class="cert-grid">
+          <div class="cert-card">
+            <i class="ph ph-file-text" style="font-size: 32px; color: var(--color-primary);"></i>
+            <div>
+              <h4 style="margin-bottom: 8px;">ASTM C423</h4>
+              <p style="font-size: var(--size-caption);">Standard Test Method for Sound Absorption and Sound Absorption
+                Coefficients by the Reverberation Room Method.</p>
+            </div>
+          </div>
+          <div class="cert-card">
+            <i class="ph ph-file-text" style="font-size: 32px; color: var(--color-primary);"></i>
+            <div>
+              <h4 style="margin-bottom: 8px;">ASTM E90</h4>
+              <p style="font-size: var(--size-caption);">Standard Test Method for Laboratory Measurement of Airborne
+                Sound Transmission Loss of Building Partitions.</p>
+            </div>
+          </div>
+          <div class="cert-card">
+            <i class="ph ph-file-text" style="font-size: 32px; color: var(--color-primary);"></i>
+            <div>
+              <h4 style="margin-bottom: 8px;">ASTM E1395</h4>
+              <p style="font-size: var(--size-caption);">Standard Test Method for Objective Measurement of Speech
+                Privacy.</p>
+            </div>
+          </div>
+          <div class="cert-card">
+            <i class="ph ph-file-text" style="font-size: 32px; color: var(--color-primary);"></i>
+            <div>
+              <h4 style="margin-bottom: 8px;">ISO 354</h4>
+              <p style="font-size: var(--size-caption);">Measurement of sound absorption in a reverberation room.</p>
+            </div>
+          </div>
+          <div class="cert-card">
+            <i class="ph ph-file-text" style="font-size: 32px; color: var(--color-primary);"></i>
+            <div>
+              <h4 style="margin-bottom: 8px;">ISO 140-4</h4>
+              <p style="font-size: var(--size-caption);">Field measurement of airborne sound insulation between rooms.
+                Used to verify real-world performance of installed wall and floor assemblies.</p>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <i class="ph ph-file-text" style="font-size: 32px; color: var(--color-primary);"></i>
+            <div>
+              <h4 style="margin-bottom: 8px;">OSHA 29 CFR 1910.95</h4>
+              <p style="font-size: var(--size-caption);">Occupational noise exposure standard requiring hearing
+                conservation programs when noise levels exceed 85dB. All industrial installations are verified against
+                this threshold.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="ph ph-waves"></i> AcoustiCore
+          </div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space. We provide industrial-precision
+            sound insulation and acoustic treatments.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Recording Studios</a></li>
+            <li><a href="services.html">Corporate Offices</a></li>
+            <li><a href="services.html">Home Theaters</a></li>
+            <li><a href="services.html">Industrial Noise Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Acoustic Panels</a></li>
+            <li><a href="products.html">Diffusers</a></li>
+            <li><a href="products.html">Bass Traps</a></li>
+            <li><a href="products.html">Ceiling Baffles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AcoustiCore. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

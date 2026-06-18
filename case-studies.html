@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studies | AcoustiCore</title>
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <style>
+    .case-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .case-card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .case-card-body {
+      padding: calc(var(--spacing-base) * 4);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .case-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .db-compare {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--color-bg);
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+      margin-top: auto;
+      margin-bottom: 24px;
+    }
+
+    .db-stat {
+      text-align: center;
+    }
+
+    .db-stat .label {
+      font-size: var(--size-caption);
+      color: var(--color-text-muted);
+      margin-bottom: 4px;
+    }
+
+    .db-stat .value {
+      font-family: var(--font-mono);
+      font-size: var(--size-h4);
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .db-stat .value.after {
+      color: var(--color-primary);
+    }
+
+    .db-arrow {
+      color: var(--color-border);
+      font-size: 24px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="ph ph-waves"></i> AcoustiCore
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html" class="active">Case Studies</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+    <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="page-header"
+      style="background-color: var(--color-surface); text-align: center; padding-block: calc(var(--spacing-base) * 12);">
+      <div class="container">
+        <h1>Proven Results</h1>
+        <p class="lead" style="max-width: 600px; margin: 0 auto;">Explore our portfolio of precision-engineered acoustic
+          environments.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="card-grid">
+
+          <!-- Case 1 -->
+          <div class="case-card">
+            <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=600&q=80"
+              alt="Studio A Los Angeles" class="case-card-img">
+            <div class="case-card-body">
+              <div class="case-card-header">
+                <span class="badge badge-primary">Recording Studio</span>
+                <span class="mono" style="color: var(--color-text-muted); font-size: var(--size-caption);">NRC
+                  0.95</span>
+              </div>
+              <h3>Studio A (Los Angeles)</h3>
+              <p>Full room acoustic tuning for a commercial tracking room. Solved severe low-end modal ringing and
+                flutter echo issues.</p>
+
+              <div class="db-compare">
+                <div class="db-stat">
+                  <div class="label">Before RT60</div>
+                  <div class="value">1.2s</div>
+                </div>
+                <div class="db-arrow"><i class="ph ph-arrow-right"></i></div>
+                <div class="db-stat">
+                  <div class="label">After RT60</div>
+                  <div class="value after">0.3s</div>
+                </div>
+              </div>
+
+              <a href="case-study-single.html" class="btn btn-outline" style="width: 100%;">View Full Case Study</a>
+            </div>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="case-card">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80"
+              alt="Corporate HQ NYC" class="case-card-img">
+            <div class="case-card-body">
+              <div class="case-card-header">
+                <span class="badge badge-primary">Corporate Office</span>
+                <span class="mono" style="color: var(--color-text-muted); font-size: var(--size-caption);">NRC
+                  0.85</span>
+              </div>
+              <h3>Nexus Tech HQ (NYC)</h3>
+              <p>Large open-plan office suffering from low speech privacy and high noise fatigue. Implemented suspended
+                baffles and localized absorbers.</p>
+
+              <div class="db-compare">
+                <div class="db-stat">
+                  <div class="label">Before Noise</div>
+                  <div class="value">75dB</div>
+                </div>
+                <div class="db-arrow"><i class="ph ph-arrow-right"></i></div>
+                <div class="db-stat">
+                  <div class="label">After Noise</div>
+                  <div class="value after">45dB</div>
+                </div>
+              </div>
+
+              <a href="case-study-single.html" class="btn btn-outline" style="width: 100%;">View Full Case Study</a>
+            </div>
+          </div>
+
+          <!-- Case 3 -->
+          <div class="case-card">
+            <img src="assets/images/case-theater-miami.jpg" alt="Home Theater Miami" class="case-card-img">
+            <div class="case-card-body">
+              <div class="case-card-header">
+                <span class="badge badge-primary">Home Theater</span>
+                <span class="mono" style="color: var(--color-text-muted); font-size: var(--size-caption);">STC 55</span>
+              </div>
+              <h3>Private Cinema (Miami)</h3>
+              <p>Sound isolation to prevent sub-bass frequencies from entering adjacent living spaces, coupled with
+                internal Atmos acoustic tuning.</p>
+
+              <div class="db-compare">
+                <div class="db-stat">
+                  <div class="label">Before STC</div>
+                  <div class="value">32</div>
+                </div>
+                <div class="db-arrow"><i class="ph ph-arrow-right"></i></div>
+                <div class="db-stat">
+                  <div class="label">After STC</div>
+                  <div class="value after">55</div>
+                </div>
+              </div>
+
+              <a href="case-study-single.html" class="btn btn-outline" style="width: 100%;">View Full Case Study</a>
+            </div>
+          </div>
+          <!-- Case 4 -->
+          <div class="case-card">
+            <img src="assets/images/case-broadcast-london.jpg" alt="Broadcast Studio London" class="case-card-img">
+            <div class="case-card-body">
+              <div class="case-card-header">
+                <span class="badge badge-primary">Broadcast Studio</span>
+                <span class="mono" style="color: var(--color-text-muted); font-size: var(--size-caption);">NRC
+                  1.05</span>
+              </div>
+              <h3>BBC Affiliate Studio (London)</h3>
+              <p>Complete acoustic overhaul of a live broadcast studio suffering from on-air coloration and background
+                noise bleed from adjacent rooms.</p>
+
+              <div class="db-compare">
+                <div class="db-stat">
+                  <div class="label">Before RT60</div>
+                  <div class="value">0.9s</div>
+                </div>
+                <div class="db-arrow"><i class="ph ph-arrow-right"></i></div>
+                <div class="db-stat">
+                  <div class="label">After RT60</div>
+                  <div class="value after">0.2s</div>
+                </div>
+              </div>
+
+              <a href="case-study-single.html" class="btn btn-outline" style="width: 100%;">View Full Case Study</a>
+            </div>
+          </div>
+
+          <!-- Case 5 -->
+          <div class="case-card">
+            <img src="assets/images/case-industrial-chicago.jpg" alt="Industrial Facility Chicago"
+              class="case-card-img">
+            <div class="case-card-body">
+              <div class="case-card-header">
+                <span class="badge badge-primary">Industrial</span>
+                <span class="mono" style="color: var(--color-text-muted); font-size: var(--size-caption);">STC 62</span>
+              </div>
+              <h3>Precision Manufacturing (Chicago)</h3>
+              <p>OSHA noise compliance project for a CNC manufacturing floor. Installed heavy-duty acoustic enclosures
+                and mass-loaded vinyl barriers around primary noise sources.</p>
+
+              <div class="db-compare">
+                <div class="db-stat">
+                  <div class="label">Before Noise</div>
+                  <div class="value">98dB</div>
+                </div>
+                <div class="db-arrow"><i class="ph ph-arrow-right"></i></div>
+                <div class="db-stat">
+                  <div class="label">After Noise</div>
+                  <div class="value after">71dB</div>
+                </div>
+              </div>
+
+              <a href="case-study-single.html" class="btn btn-outline" style="width: 100%;">View Full Case Study</a>
+            </div>
+          </div>
+
+          <!-- Case 6 -->
+          <div class="case-card">
+            <img src="assets/images/case-podcast-austin.jpg" alt="Podcast Studio Austin" class="case-card-img">
+            <div class="case-card-body">
+              <div class="case-card-header">
+                <span class="badge badge-primary">Podcast Studio</span>
+                <span class="mono" style="color: var(--color-text-muted); font-size: var(--size-caption);">NRC
+                  0.98</span>
+              </div>
+              <h3>Independent Podcast Suite (Austin)</h3>
+              <p>Converted a spare bedroom into a dead-dry recording environment for a top-50 podcast. Zero room
+                coloration with full broadband absorption down to 80Hz.</p>
+
+              <div class="db-compare">
+                <div class="db-stat">
+                  <div class="label">Before RT60</div>
+                  <div class="value">0.8s</div>
+                </div>
+                <div class="db-arrow"><i class="ph ph-arrow-right"></i></div>
+                <div class="db-stat">
+                  <div class="label">After RT60</div>
+                  <div class="value after">0.15s</div>
+                </div>
+              </div>
+
+              <a href="case-study-single.html" class="btn btn-outline" style="width: 100%;">View Full Case Study</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="ph ph-waves"></i> AcoustiCore
+          </div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space. We provide industrial-precision
+            sound insulation and acoustic treatments.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Recording Studios</a></li>
+            <li><a href="services.html">Corporate Offices</a></li>
+            <li><a href="services.html">Home Theaters</a></li>
+            <li><a href="services.html">Industrial Noise Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Acoustic Panels</a></li>
+            <li><a href="products.html">Diffusers</a></li>
+            <li><a href="products.html">Bass Traps</a></li>
+            <li><a href="products.html">Ceiling Baffles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AcoustiCore. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

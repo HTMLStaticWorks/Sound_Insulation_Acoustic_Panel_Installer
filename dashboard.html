@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advertiser Dashboard | AcoustiCore</title>
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  
+  <!-- Leaflet CSS loaded ONLY here -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--color-bg);
+    }
+    
+    /* Top Navbar */
+    .dash-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 calc(var(--spacing-base) * 3);
+      height: 64px;
+      background-color: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 100;
+    }
+    .dash-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-primary);
+      font-family: var(--font-heading);
+      font-weight: var(--weight-h3);
+      font-size: var(--size-h4);
+      text-decoration: none;
+    }
+    .dash-brand:hover {
+      color: var(--color-primary);
+    }
+    .dash-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    /* Layout */
+    .dash-wrapper {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    
+    /* Sidebar */
+    .dash-sidebar {
+      width: 260px;
+      background-color: var(--color-surface);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s ease;
+      overflow-y: auto;
+      z-index: 90;
+    }
+    [dir="rtl"] .dash-sidebar {
+      border-right: none;
+      border-left: 1px solid var(--color-border);
+    }
+    .dash-nav {
+      list-style: none;
+      padding: calc(var(--spacing-base) * 2) 0;
+      flex: 1;
+    }
+    .dash-nav li {
+      margin-bottom: 4px;
+    }
+    .dash-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      color: var(--color-text-muted);
+      font-weight: var(--weight-label);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    [dir="rtl"] .dash-nav-link {
+      border-left: none;
+      border-right: 3px solid transparent;
+    }
+    .dash-nav-link:hover {
+      background-color: var(--color-primary-soft);
+      color: var(--color-text);
+    }
+    .dash-nav-link.active {
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+      border-left-color: var(--color-primary);
+    }
+    [dir="rtl"] .dash-nav-link.active {
+      border-left-color: transparent;
+      border-right-color: var(--color-primary);
+    }
+    .dash-nav-link i {
+      font-size: 20px;
+    }
+    .nav-label {
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    
+    /* Main Area */
+    .dash-main {
+      flex: 1;
+      overflow-y: auto;
+      padding: calc(var(--spacing-base) * 4);
+      background-color: var(--color-bg);
+    }
+    .dash-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+      padding-block: 0;
+    }
+    .dash-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background-color: var(--color-surface);
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--color-primary);
+    }
+    .kpi-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .kpi-value {
+      font-size: var(--size-h3);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .kpi-label {
+      font-size: var(--size-caption);
+      color: var(--color-text-muted);
+    }
+    
+    /* Map Layout */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      height: 600px;
+    }
+    .map-filters {
+      background-color: var(--color-surface);
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+      overflow-y: auto;
+    }
+    .map-container {
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+      min-height: 400px;
+      z-index: 1; /* Leaflet needs this */
+    }
+    .location-detail-card {
+      display: none; /* Controlled by JS */
+      margin-top: 24px;
+      padding: 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-bg);
+    }
+    
+    /* Calendar Layout */
+    .calendar-container {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .cal-day-name {
+      font-size: var(--size-caption);
+      color: var(--color-text-muted);
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+      cursor: pointer;
+      font-family: var(--font-mono);
+    }
+    .cal-day.available {
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+    .cal-day.booked {
+      background-color: var(--color-border);
+      color: var(--color-text-muted);
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+    .cal-day.selected {
+      background-color: var(--color-secondary);
+      color: #fff;
+      border-color: var(--color-secondary);
+    }
+    
+    /* Upload Layout */
+    .upload-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .dropzone {
+      border: 2px dashed var(--color-primary);
+      border-radius: var(--radius);
+      padding: 48px;
+      text-align: center;
+      background-color: var(--color-primary-soft);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .dropzone.dragover {
+      background-color: rgba(0, 104, 184, 0.2);
+    }
+    .file-list {
+      margin-top: 16px;
+    }
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+    }
+    
+    /* Table */
+    .dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--color-surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+    .dash-table th, .dash-table td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+    [dir="rtl"] .dash-table th, [dir="rtl"] .dash-table td {
+      text-align: right;
+    }
+    .dash-table th {
+      background-color: var(--color-bg);
+      font-weight: var(--weight-label);
+      color: var(--color-text-muted);
+    }
+    
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: var(--size-caption);
+      font-weight: var(--weight-label);
+    }
+    .status-submitted { background-color: #E2E8F0; color: #475569; }
+    .status-review { background-color: var(--color-primary-soft); color: var(--color-primary); }
+    .status-approved { background-color: #DCFCE7; color: #166534; }
+    .status-rejected { background-color: var(--color-coral-soft); color: var(--color-secondary); }
+    .status-scheduled { background-color: #F3E8FF; color: #6B21A8; }
+    
+    /* Responsive Sidebar */
+    @media (max-width: 1024px) {
+      .dash-sidebar {
+        width: 68px; /* Icon rail */
+      }
+      .nav-label {
+        display: none;
+      }
+      .dash-nav-link {
+        padding: 12px;
+        justify-content: center;
+      }
+      .map-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .upload-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .quick-actions-btns {
+      display: flex;
+      gap: 16px;
+    }
+    
+    @media (max-width: 480px) {
+      .quick-actions-btns {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .quick-actions-btns .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .dash-main {
+        padding: 16px !important;
+      }
+      .calendar-container {
+        padding: 16px 12px !important;
+      }
+      .calendar-grid {
+        gap: 4px !important;
+      }
+      .cal-day {
+        font-size: var(--size-caption) !important;
+      }
+    }
+
+    .calendar-footer {
+      margin-top: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      border-top: 1px solid var(--color-border);
+      padding-top: 16px;
+      flex-wrap: wrap;
+    }
+    
+    @media (max-width: 580px) {
+      .calendar-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .calendar-footer .btn {
+        width: 100%;
+        margin-left: 0 !important;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .dash-table-wrapper {
+        overflow-x: scroll !important;
+        margin-bottom: 16px;
+      }
+      .dash-table-wrapper::-webkit-scrollbar {
+        height: 8px;
+        display: block;
+      }
+      .dash-table-wrapper::-webkit-scrollbar-track {
+        background: var(--color-surface);
+        border-radius: 4px;
+      }
+      .dash-table-wrapper::-webkit-scrollbar-thumb {
+        background: var(--color-primary);
+        border-radius: 4px;
+      }
+      .dash-table {
+        min-width: 600px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .overview-details {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="dash-navbar">
+    <a href="index.html" class="dash-brand">
+      <i class="ph ph-waves"></i> AcoustiCore
+    </a>
+    <div class="dash-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
+  </header>
+
+  <div class="dash-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="dash-sidebar">
+      <ul class="dash-nav">
+        <li>
+          <a href="#" class="dash-nav-link active" data-target="overview">
+            <i class="ph ph-squares-four"></i> <span class="nav-label">Overview</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="dash-nav-link" data-target="browse">
+            <i class="ph ph-map-pin"></i> <span class="nav-label">Browse Locations</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="dash-nav-link" data-target="calendar">
+            <i class="ph ph-calendar"></i> <span class="nav-label">Availability Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="dash-nav-link" data-target="upload">
+            <i class="ph ph-upload-simple"></i> <span class="nav-label">Upload Creatives</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="dash-nav-link" data-target="submissions">
+            <i class="ph ph-folder-open"></i> <span class="nav-label">My Submissions</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="dash-nav-link" data-target="settings">
+            <i class="ph ph-user"></i> <span class="nav-label">Settings</span>
+          </a>
+        </li>
+      </ul>
+      <div style="padding: 16px;">
+        <a href="index.html" class="dash-nav-link" style="color: var(--color-secondary);">
+          <i class="ph ph-sign-out"></i> <span class="nav-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dash-main">
+      
+      <!-- SECTION: OVERVIEW -->
+      <section id="overview" class="dash-section active">
+        <h1 style="font-size: var(--size-h3); margin-bottom: 24px;">Dashboard Overview</h1>
+        
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="ph ph-map-pin"></i></div>
+            <div>
+              <div class="kpi-value">124</div>
+              <div class="kpi-label">Locations Available</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="ph ph-folder-open"></i></div>
+            <div>
+              <div class="kpi-value">3</div>
+              <div class="kpi-label">Active Submissions</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="ph ph-clock"></i></div>
+            <div>
+              <div class="kpi-value">1</div>
+              <div class="kpi-label">Pending Review</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="color: #166534; background-color: #DCFCE7;"><i class="ph ph-check-circle"></i></div>
+            <div>
+              <div class="kpi-value">12</div>
+              <div class="kpi-label">Approved Creatives</div>
+            </div>
+          </div>
+        </div>
+        
+        <div style="background-color: var(--color-surface); padding: 32px; border-radius: var(--radius); border: 1px solid var(--color-border);">
+          <h2 style="font-size: var(--size-h4); margin-bottom: 16px;">Quick Actions</h2>
+          <p style="margin-bottom: 24px;">Start exploring new acoustic installation sites or upload your latest ad creatives for review.</p>
+          <div class="quick-actions-btns">
+            <button class="btn btn-primary" onclick="switchTab('browse')">Browse Locations</button>
+            <button class="btn btn-secondary" onclick="switchTab('upload')">Upload New Creative</button>
+          </div>
+        </div>
+
+        <!-- NEW CONTENT SECTION: THREE COLUMN OVERVIEW DETAILS -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; align-items: start;" class="overview-details">
+          
+          <!-- Recent Activity Card -->
+          <div style="background-color: var(--color-surface); padding: 24px; border-radius: var(--radius); border: 1px solid var(--color-border); height: 100%;">
+            <h3 style="font-size: var(--size-lead); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+              <i class="ph ph-bell" style="color: var(--color-primary);"></i> Recent Activity
+            </h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 16px;">
+              <li style="display: flex; gap: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 12px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #166534; margin-top: 6px; flex-shrink: 0;"></div>
+                <div>
+                  <div style="font-weight: bold; font-size: var(--size-caption);">Creative Approved</div>
+                  <p style="font-size: var(--size-caption); margin: 4px 0 0 0; color: var(--color-text-muted);">"Winter Promos" approved for installation at Studio A (Los Angeles).</p>
+                  <span style="font-size: 0.75rem; color: var(--color-text-muted); font-family: var(--font-mono);">Oct 10, 2024</span>
+                </div>
+              </li>
+              <li style="display: flex; gap: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 12px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--color-primary); margin-top: 6px; flex-shrink: 0;"></div>
+                <div>
+                  <div style="font-weight: bold; font-size: var(--size-caption);">New Location Listed</div>
+                  <p style="font-size: var(--size-caption); margin: 4px 0 0 0; color: var(--color-text-muted);">Private Cinema (Miami) is now available for acoustic panel assessments.</p>
+                  <span style="font-size: 0.75rem; color: var(--color-text-muted); font-family: var(--font-mono);">Oct 08, 2024</span>
+                </div>
+              </li>
+              <li style="display: flex; gap: 12px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background-color: #6B21A8; margin-top: 6px; flex-shrink: 0;"></div>
+                <div>
+                  <div style="font-weight: bold; font-size: var(--size-caption);">Submission Received</div>
+                  <p style="font-size: var(--size-caption); margin: 4px 0 0 0; color: var(--color-text-muted);">Creative files submitted for "Nexus Tech HQ" campaign. Review in progress.</p>
+                  <span style="font-size: 0.75rem; color: var(--color-text-muted); font-family: var(--font-mono);">Oct 05, 2024</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Campaign Performance & Acoustics Statistics -->
+          <div style="background-color: var(--color-surface); padding: 24px; border-radius: var(--radius); border: 1px solid var(--color-border); height: 100%;">
+            <h3 style="font-size: var(--size-lead); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+              <i class="ph ph-chart-bar" style="color: var(--color-secondary);"></i> Performance Insights
+            </h3>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: var(--size-caption); margin-bottom: 6px;">
+                  <span>Audience Reach (Impressions)</span>
+                  <span style="font-family: var(--font-mono); font-weight: bold;">45,200</span>
+                </div>
+                <div style="width: 100%; height: 8px; background-color: var(--color-border); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 75%; height: 100%; background-color: var(--color-primary); border-radius: 4px;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: var(--size-caption); margin-bottom: 6px;">
+                  <span>Average Treated Absorption (NRC)</span>
+                  <span style="font-family: var(--font-mono); font-weight: bold;">0.92</span>
+                </div>
+                <div style="width: 100%; height: 8px; background-color: var(--color-border); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 92%; height: 100%; background-color: var(--color-secondary); border-radius: 4px;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: var(--size-caption); margin-bottom: 6px;">
+                  <span>Average Decibel Level Drop</span>
+                  <span style="font-family: var(--font-mono); font-weight: bold;">28dB / 35dB Goal</span>
+                </div>
+                <div style="width: 100%; height: 8px; background-color: var(--color-border); border-radius: 4px; overflow: hidden;">
+                  <div style="width: 80%; height: 100%; background-color: #166534; border-radius: 4px;"></div>
+                </div>
+              </div>
+
+              <div style="background-color: var(--color-bg); padding: 12px; border-radius: var(--radius); border: 1px solid var(--color-border); margin-top: 8px; display: flex; align-items: center; gap: 12px;">
+                <i class="ph ph-shield-check" style="font-size: 24px; color: #166534;"></i>
+                <span style="font-size: var(--size-caption); color: var(--color-text-muted);">Acoustic levels verified under ISO 354 standards.</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Acoustics Guide / Standards Card -->
+          <div style="background-color: var(--color-surface); padding: 24px; border-radius: var(--radius); border: 1px solid var(--color-border); height: 100%;">
+            <h3 style="font-size: var(--size-lead); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+              <i class="ph ph-book-open" style="color: var(--color-primary);"></i> Quick Guidelines
+            </h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px;">
+              <li style="font-size: var(--size-caption); border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+                <div style="font-weight: bold; margin-bottom: 2px;">ISO 354 Standards</div>
+                <div style="color: var(--color-text-muted);">All panels meet strict laboratory absorption coefficients.</div>
+              </li>
+              <li style="font-size: var(--size-caption); border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+                <div style="font-weight: bold; margin-bottom: 2px;">Target NRC (Noise Reduction Coefficient)</div>
+                <div style="color: var(--color-text-muted);">Aim for 0.85+ for offices, 0.95+ for professional recording studios.</div>
+              </li>
+              <li style="font-size: var(--size-caption);">
+                <div style="font-weight: bold; margin-bottom: 2px;">RT60 Decay Time</div>
+                <div style="color: var(--color-text-muted);">Optimal reverberation decay for high speech clarity is 0.4s – 0.6s.</div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: BROWSE LOCATIONS -->
+      <section id="browse" class="dash-section">
+        <h1 style="font-size: var(--size-h3); margin-bottom: 24px;">Browse Locations</h1>
+        
+        <div class="map-layout">
+          <div class="map-filters">
+            <h3 style="font-size: var(--size-lead); margin-bottom: 16px;">Filters</h3>
+            
+            <div class="form-group">
+              <label class="form-label">City / Region</label>
+              <select class="form-control">
+                <option>All Regions</option>
+                <option>New York</option>
+                <option>Los Angeles</option>
+                <option>Chicago</option>
+                <option>Miami</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Space Type</label>
+              <select class="form-control">
+                <option>All Types</option>
+                <option>Studio</option>
+                <option>Office</option>
+                <option>Home Theater</option>
+                <option>Industrial</option>
+              </select>
+            </div>
+            
+            <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+              <input type="checkbox" id="avail_only" checked>
+              <label for="avail_only" style="margin: 0; font-size: var(--size-caption);">Show available dates only</label>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Min NRC Rating</label>
+              <input type="range" min="0" max="1" step="0.05" value="0.8" style="width: 100%;">
+              <div style="text-align: right; font-family: var(--font-mono); font-size: var(--size-caption);">0.80</div>
+            </div>
+            
+            <div id="location-detail" class="location-detail-card">
+              <h4 id="loc-title" style="margin-bottom: 8px;">Studio A</h4>
+              <span class="badge badge-primary" style="margin-bottom: 12px;" id="loc-type">Recording Studio</span>
+              <p style="font-size: var(--size-caption); margin-bottom: 8px;"><i class="ph ph-calendar"></i> Next Available: Oct 15</p>
+              <p style="font-size: var(--size-caption); margin-bottom: 16px;"><i class="ph ph-money"></i> Est: $500 - $1,200</p>
+              
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button class="btn btn-outline" style="width: 100%; padding: 8px;" onclick="switchTab('calendar')">Check Availability</button>
+                <button class="btn btn-secondary" style="width: 100%; padding: 8px;" onclick="switchTab('upload')">Upload Creative</button>
+              </div>
+            </div>
+          </div>
+          
+          <div id="map" class="map-container"></div>
+        </div>
+      </section>
+
+      <!-- SECTION: CALENDAR -->
+      <section id="calendar" class="dash-section">
+        <h1 style="font-size: var(--size-h3); margin-bottom: 24px;">Availability Calendar</h1>
+        
+        <div class="form-group" style="max-width: 400px;">
+          <label class="form-label">Select Location</label>
+          <select class="form-control">
+            <option>Studio A (Los Angeles)</option>
+            <option>Nexus Tech HQ (NYC)</option>
+            <option>Private Cinema (Miami)</option>
+          </select>
+        </div>
+        
+        <div class="calendar-container">
+          <div class="calendar-header">
+            <button class="btn btn-outline" style="padding: 4px 12px;"><i class="ph ph-caret-left"></i></button>
+            <h3 style="margin: 0;">October 2024</h3>
+            <button class="btn btn-outline" style="padding: 4px 12px;"><i class="ph ph-caret-right"></i></button>
+          </div>
+          
+          <div class="calendar-grid" id="cal-grid">
+            <div class="cal-day-name">Sun</div><div class="cal-day-name">Mon</div><div class="cal-day-name">Tue</div>
+            <div class="cal-day-name">Wed</div><div class="cal-day-name">Thu</div><div class="cal-day-name">Fri</div>
+            <div class="cal-day-name">Sat</div>
+            <!-- Days injected via JS -->
+          </div>
+          
+          <div class="calendar-footer">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="width: 16px; height: 16px; background-color: var(--color-primary-soft); border: 1px solid var(--color-primary); border-radius: 4px;"></div>
+              <span style="font-size: var(--size-caption);">Available</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="width: 16px; height: 16px; background-color: var(--color-border); border-radius: 4px;"></div>
+              <span style="font-size: var(--size-caption);">Booked</span>
+            </div>
+            
+            <button class="btn btn-primary" style="margin-left: auto;" id="reserve-btn" disabled>Reserve Selected Dates</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: UPLOAD -->
+      <section id="upload" class="dash-section">
+        <h1 style="font-size: var(--size-h3); margin-bottom: 24px;">Upload Creatives</h1>
+        
+        <form id="upload-form" class="upload-layout validate-form" novalidate>
+          <div>
+            <div class="form-group">
+              <label class="form-label">Select Location *</label>
+              <select class="form-control" required>
+                <option value="">Choose a location...</option>
+                <option value="1">Studio A (Los Angeles)</option>
+                <option value="2">Nexus Tech HQ (NYC)</option>
+              </select>
+              <span class="form-error">Required</span>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Campaign / Project Name *</label>
+              <input type="text" class="form-control" required placeholder="e.g. Summer Launch">
+              <span class="form-error">Required</span>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Preferred Installation Date</label>
+              <input type="date" class="form-control">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Notes / Requirements</label>
+              <textarea class="form-control" rows="4"></textarea>
+            </div>
+          </div>
+          
+          <div>
+            <label class="form-label">Ad Creative Files (Max 5 files, 10MB each) *</label>
+            <div class="dropzone" id="dropzone">
+              <i class="ph ph-upload-simple" style="font-size: 48px; color: var(--color-primary); margin-bottom: 16px;"></i>
+              <p>Drag & Drop your files here</p>
+              <p style="font-size: var(--size-caption); color: var(--color-text-muted);">PDF, JPG, PNG only</p>
+              <input type="file" id="file-input" multiple accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+              <button type="button" class="btn btn-outline" style="margin-top: 16px;" onclick="document.getElementById('file-input').click()">Browse Files</button>
+            </div>
+            
+            <div class="file-list" id="file-list"></div>
+            <span class="form-error" id="file-error" style="display: none; margin-top: 8px;">Please attach at least one valid file.</span>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;" id="submit-upload">Submit for Review</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SECTION: MY SUBMISSIONS -->
+      <section id="submissions" class="dash-section">
+        <h1 style="font-size: var(--size-h3); margin-bottom: 24px;">My Submissions</h1>
+        
+        <div class="dash-table-wrapper">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Location</th>
+                <th>Campaign Name</th>
+                <th>Submitted Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="subs-tbody">
+              <tr>
+                <td>Studio A</td>
+                <td>Winter Promos</td>
+                <td>Oct 01, 2024</td>
+                <td><span class="status-badge status-review">In Review</span></td>
+                <td>
+                  <a href="#" style="display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="ph ph-eye"></i> View
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Nexus Tech HQ</td>
+                <td>Q3 Brand Update</td>
+                <td>Sep 15, 2024</td>
+                <td><span class="status-badge status-approved">Approved</span></td>
+                <td>
+                  <a href="#" style="display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="ph ph-eye"></i> View
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Private Cinema</td>
+                <td>Test Creative</td>
+                <td>Sep 10, 2024</td>
+                <td><span class="status-badge status-rejected">Rejected</span></td>
+                <td>
+                  <a href="#" style="display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="ph ph-eye"></i> View
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION: SETTINGS -->
+      <section id="settings" class="dash-section">
+        <h1 style="font-size: var(--size-h3); margin-bottom: 24px;">Settings</h1>
+        
+        <div style="max-width: 600px; background-color: var(--color-surface); padding: 32px; border-radius: var(--radius); border: 1px solid var(--color-border);">
+          <form class="validate-form" novalidate>
+            <h3 style="margin-bottom: 24px;">Profile Information</h3>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" value="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" value="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company</label>
+              <input type="text" class="form-control" value="Acme Corp">
+            </div>
+            
+            <h3 style="margin: 32px 0 24px 0;">Notification Preferences</h3>
+            <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+              <input type="checkbox" id="notif-email" checked>
+              <label for="notif-email" style="margin: 0;">Email alerts for status changes</label>
+            </div>
+            
+            <h3 style="margin: 32px 0 24px 0;">Password Change</h3>
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input type="password" class="form-control" minlength="8">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <!-- Leaflet JS loaded ONLY here -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

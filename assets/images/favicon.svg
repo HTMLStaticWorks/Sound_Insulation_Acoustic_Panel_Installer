@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img">
+  <title>AcoustiCore</title>
+  <!-- 5 symmetric rounded waveform bars centered in 32x32 -->
+  <rect fill="#0068B8" x="1"  y="11" width="5" height="10" rx="2.5"/>
+  <rect fill="#0068B8" x="8"  y="7"  width="5" height="18" rx="2.5"/>
+  <rect fill="#0068B8" x="14" y="2"  width="5" height="28" rx="2.5"/>
+  <rect fill="#0068B8" x="21" y="7"  width="5" height="18" rx="2.5"/>
+  <rect fill="#0068B8" x="27" y="11" width="5" height="10" rx="2.5"/>
+</svg>

@@ -1,1 +1,614 @@
-hello
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcoustiCore | Sound Insulation & Acoustic Panel Installation</title>
+  <meta name="description"
+    content="AcoustiCore provides industrial-precision sound insulation and acoustic panel installation for studios, offices, and home theaters.">
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <!-- JSON-LD LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "AcoustiCore",
+    "image": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80",
+    "description": "Premium sound insulation and acoustic panel installation.",
+    "priceRange": "$$$"
+  }
+  </script>
+
+  <!-- GA_TAG -->
+
+  <style>
+    /* Hero Specific Styles */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-block: calc(var(--spacing-base) * 12);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      text-align: center;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-bg-waves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .hero-bg-waves svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--color-primary);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .wave-path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: dash 10s linear infinite alternate;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .db-counter-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-block-start: calc(var(--spacing-base) * 4);
+      margin-block-end: calc(var(--spacing-base) * 6);
+    }
+
+    .db-label {
+      font-weight: var(--weight-label);
+      color: var(--color-text-muted);
+    }
+
+    .db-counter {
+      font-family: var(--font-mono);
+      font-size: var(--size-h2);
+      font-weight: 700;
+      color: var(--color-secondary);
+      line-height: 1;
+    }
+
+    /* Hero Buttons Styling & Contrast Fix */
+    .hero-btn-container {
+      margin-top: 32px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn-container .btn {
+      min-width: 240px;
+    }
+
+    .hero-btn-container .btn-outline {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.4) !important;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-btn-container .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.2) !important;
+      border-color: #FFFFFF !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Services grid overrides */
+    .services-overview .card-grid {
+      margin-top: calc(var(--spacing-base) * 6);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 481px) and (max-width: 991px) {
+      .services-overview .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-overview .card-grid .card:nth-child(3) {
+        grid-column: 1 / span 2;
+        width: 100%;
+        max-width: calc(50% - 12px);
+        margin-inline: auto;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .services-overview .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .services-overview .card-grid .card:nth-child(3) {
+        grid-column: auto;
+        max-width: 100%;
+        margin-inline: 0;
+      }
+    }
+
+    /* Featured Products grid overrides */
+    .featured-products .card-grid {
+      margin-top: calc(var(--spacing-base) * 6);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 481px) and (max-width: 991px) {
+      .featured-products .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .featured-products .card-grid .card:nth-child(3) {
+        grid-column: 1 / span 2;
+        width: 100%;
+        max-width: calc(50% - 12px);
+        margin-inline: auto;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .featured-products .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .featured-products .card-grid .card:nth-child(3) {
+        grid-column: auto;
+        max-width: 100%;
+        margin-inline: 0;
+      }
+    }
+
+    /* About section responsive overrides */
+    .about-preview .container {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .about-preview .container > div:first-child {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .about-preview .container ul {
+      text-align: left;
+      margin-inline: auto;
+      width: fit-content;
+    }
+
+    .about-preview .container .btn {
+      align-self: center;
+    }
+
+    @media (min-width: 992px) {
+      .about-preview .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .about-preview .container > div:first-child {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .about-preview .container ul {
+        margin-inline: 0;
+      }
+    }
+
+    /* CTA button styling & hover */
+    .cta-btn {
+      background-color: var(--color-secondary);
+      color: #fff;
+      padding: 16px 36px;
+      font-size: 1.125rem;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: #d84b25; /* Slightly darker Coral */
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 98, 58, 0.4);
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="ph ph-waves"></i> AcoustiCore
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+          <i class="ph ph-moon"></i>
+        </button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-login">Login</a>
+        <button class="hamburger-btn" aria-label="Open Menu">
+          <i class="ph ph-list"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HAMBURGER DRAWER -->
+  <div class="drawer-overlay"></div>
+  <aside class="drawer">
+    <button class="drawer-close" aria-label="Close Menu">
+      <i class="ph ph-x"></i>
+    </button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="specifications.html">Specifications</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a href="login.html" class="btn btn-primary drawer-login-btn">Login</a>
+    <div class="drawer-actions">
+      <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="rtl-toggle-btn" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" style="
+  background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)), url('assets/images/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+">
+      <div class="hero-bg-waves">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path class="wave-path" d="M0,160 C320,300,420,0,740,160 C1060,320,1120,60,1440,160" />
+          <path class="wave-path" d="M0,200 C320,340,420,40,740,200 C1060,360,1120,100,1440,200"
+            style="opacity:0.5; animation-delay: -5s;" />
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <h1 style="color: #fff;">Silence is an art. We engineer it.</h1>
+        <div class="db-counter-wrap">
+          <span class="db-label" style="color: rgba(255,255,255,0.6);">Ambient Noise Reduction:</span>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="db-counter" style="opacity: 0.5; color: #fff;">90dB</span>
+            <i class="ph ph-arrow-right" style="font-size: 24px; color: rgba(255,255,255,0.5);"></i>
+            <span class="db-counter" id="hero-db" style="color: #fff;">90dB</span>
+          </div>
+        </div>
+        <p class="lead" style="color: rgba(255,255,255,0.8);">Precision-engineered acoustic solutions for recording
+          studios, corporate environments, and
+          dedicated listening spaces. Guaranteed performance.</p>
+        <div class="hero-btn-container">
+          <a href="contact.html" class="btn btn-primary">Get Free Assessment</a>
+          <a href="products.html" class="btn btn-outline">Explore Products</a>
+        </div>
+      </div>
+    </section>
+    <!-- SERVICES OVERVIEW -->
+    <section class="services-overview" style="background-color: var(--color-surface);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Engineered for Every Space</h2>
+          <p>We apply scientific precision and premium materials to solve complex acoustic challenges across three
+            primary domains.</p>
+        </div>
+        <div class="card-grid">
+
+          <div class="card" style="padding: 0; overflow: hidden;">
+            <img src="assets/images/service-studio.jpg" alt="Recording Studio Acoustic Treatment"
+              style="width: 100%; height: 200px; object-fit: cover;">
+            <div style="padding: 24px;">
+              <i class="ph ph-microphone-stage"></i>
+              <h3>Recording Studios</h3>
+              <p>Achieve flat frequency response and zero flutter echo with our custom-tuned diffusers and broadband
+                absorbers.</p>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 0; overflow: hidden;">
+            <img src="assets/images/service-office.jpg" alt="Corporate Office Acoustic Treatment"
+              style="width: 100%; height: 200px; object-fit: cover;">
+            <div style="padding: 24px;">
+              <i class="ph ph-buildings"></i>
+              <h3>Corporate Offices</h3>
+              <p>Enhance privacy and reduce fatigue with strategic sound masking and architectural baffles designed for
+                open plans.</p>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 0; overflow: hidden;">
+            <img src="assets/images/service-theater.jpg" alt="Home Theater Acoustic Treatment"
+              style="width: 100%; height: 200px; object-fit: cover;">
+            <div style="padding: 24px;">
+              <i class="ph ph-armchair"></i>
+              <h3>Home Theaters</h3>
+              <p>Maximize dynamic range and dialogue clarity with aesthetic paneling tailored specifically for immersive
+                audio formats.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / CREDENTIALS -->
+    <section class="about-preview">
+      <div class="container">
+        <div>
+          <h2>Industrial Precision. Verified Results.</h2>
+          <p>Since 2010, AcoustiCore has approached sound control not as guesswork, but as measurable science. Our
+            engineers utilize advanced room modeling software and calibrated measurement mics to design precise acoustic
+            treatments.</p>
+          <ul style="list-style: none; margin-block-end: 32px;">
+            <li style="margin-block-end: 12px;"><i class="ph ph-check-circle"
+                style="color: var(--color-primary); margin-right: 8px;"></i> ISO 354 Certified Lab Testing</li>
+            <li style="margin-block-end: 12px;"><i class="ph ph-check-circle"
+                style="color: var(--color-primary); margin-right: 8px;"></i> ASTM E1395 Standards Compliant</li>
+            <li style="margin-block-end: 12px;"><i class="ph ph-check-circle"
+                style="color: var(--color-primary); margin-right: 8px;"></i> Custom RT60 targeting</li>
+          </ul>
+          <a href="about.html" class="btn btn-outline">Read Our Story</a>
+        </div>
+        <div>
+          <img src="assets/images/about-precision.jpg" alt="Professional sound studio acoustic panels" loading="lazy"
+            style="border-radius: var(--radius); box-shadow: var(--shadow);">
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured-products" style="background-color: var(--color-surface);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Flagship Acoustic Panels</h2>
+          <p>Our core line of treatments, rigorously tested to deliver exact absorption coefficients across targeted
+            frequencies.</p>
+        </div>
+        <div class="card-grid">
+
+          <div class="card">
+            <img src="assets/images/product-absorber.jpg" alt="Broadband Absorber Panel" loading="lazy"
+              style="border-radius: var(--radius); margin-block-end: 16px;">
+            <h3>ProCore Absorber</h3>
+            <span class="badge badge-primary" style="margin-block-end: 16px;">NRC 0.95</span>
+            <p>Fabric-wrapped rigid fiberglass designed for maximum broadband absorption down to 125Hz.</p>
+          </div>
+
+          <div class="card">
+            <img src="assets/images/product-diffuser.jpg" alt="QRD Diffuser" loading="lazy"
+              style="border-radius: var(--radius); margin-block-end: 16px;">
+            <h3>QRD-7 Diffuser</h3>
+            <span class="badge badge-primary" style="margin-block-end: 16px;">Scattering to 4kHz</span>
+            <p>Mathematical quadratic residue diffuser built from solid hardwoods to maintain live energy.</p>
+          </div>
+
+          <div class="card">
+            <img src="assets/images/product-baffles.jpg" alt="Ceiling Baffle" loading="lazy"
+              style="border-radius: var(--radius); margin-block-end: 16px;">
+            <h3>Suspended Baffles</h3>
+            <span class="badge badge-primary" style="margin-block-end: 16px;">NRC 1.05 (Sabins)</span>
+            <p>High-efficiency ceiling treatments ideal for reducing reverb times in open office architectures.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <h2>What Professionals Say</h2>
+        </div>
+        <div class="card-grid">
+
+          <div class="card" style="align-items: center; text-align: center;">
+            <i class="ph ph-quotes"
+              style="font-size: 32px; color: var(--color-primary-soft); margin-block-end: 8px;"></i>
+            <div style="color: var(--color-secondary); display: flex; gap: 4px; margin-block-end: 16px;">
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+            </div>
+            <p style="text-align: center; margin-block-end: 24px; font-style: italic;">"AcoustiCore completely
+              transformed
+              our tracking room. The RT60 dropped exactly as predicted in their models, and the low-end definition is
+              incredible."</p>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=64&h=64&q=80"
+                alt="Sarah Jenkins"
+                style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+              <div>
+                <h4 style="font-size: var(--size-label); margin: 0;">Sarah Jenkins</h4>
+                <span style="font-size: var(--size-caption); color: var(--color-text-muted);">Chief Engineer, Horizon
+                  Studios</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="align-items: center; text-align: center;">
+            <i class="ph ph-quotes"
+              style="font-size: 32px; color: var(--color-primary-soft); margin-block-end: 8px;"></i>
+            <div style="color: var(--color-secondary); display: flex; gap: 4px; margin-block-end: 16px;">
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i>
+            </div>
+            <p style="text-align: center; margin-block-end: 24px; font-style: italic;">"The noise fatigue in our open
+              office was severe. After AcoustiCore installed their suspended baffles, productivity and morale noticeably
+              improved."</p>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=64&h=64&q=80"
+                alt="David Chen"
+                style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+              <div>
+                <h4 style="font-size: var(--size-label); margin: 0;">David Chen</h4>
+                <span style="font-size: var(--size-caption); color: var(--color-text-muted);">Facilities Director, Nexus
+                  Tech</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta"
+      style="background-color: var(--color-primary); color: #fff; text-align: center; padding-block: calc(var(--spacing-base) * 16);">
+      <div class="container">
+        <h2 style="color: #fff;">Ready for Engineered Silence?</h2>
+        <p style="color: rgba(255,255,255,0.8); max-width: 600px; margin-inline: auto; margin-block-end: 32px;">Contact
+          us today to schedule a comprehensive acoustic measurement and custom treatment plan for your space.</p>
+        <a href="contact.html" class="btn cta-btn">Get Your Free Acoustic Assessment</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="ph ph-waves"></i> AcoustiCore
+          </div>
+          <p style="font-size: var(--size-caption);">Engineered silence for every space. We provide industrial-precision
+            sound insulation and acoustic treatments.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Recording Studios</a></li>
+            <li><a href="services.html">Corporate Offices</a></li>
+            <li><a href="services.html">Home Theaters</a></li>
+            <li><a href="services.html">Industrial Noise Control</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html">Acoustic Panels</a></li>
+            <li><a href="products.html">Diffusers</a></li>
+            <li><a href="products.html">Bass Traps</a></li>
+            <li><a href="products.html">Ceiling Baffles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 AcoustiCore. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Hero dB Counter Animation
+    document.addEventListener('DOMContentLoaded', () => {
+      const dbEl = document.getElementById('hero-db');
+      if (dbEl) {
+        let current = 90;
+        const target = 22;
+        const interval = setInterval(() => {
+          if (current <= target) {
+            clearInterval(interval);
+            dbEl.innerText = target + 'dB';
+          } else {
+            current -= 1;
+            dbEl.innerText = current + 'dB';
+          }
+        }, 30);
+      }
+    });
+  </script>
+</body>
+
+</html>
