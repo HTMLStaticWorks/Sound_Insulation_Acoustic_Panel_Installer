@@ -316,6 +316,127 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(244, 98, 58, 0.4);
     }
+
+    /* Interactive Calculator CSS */
+    .calculator-section {
+      background-color: var(--color-bg);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .calc-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 48px;
+      margin-top: calc(var(--spacing-base) * 6);
+      box-shadow: var(--shadow);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    @media (min-width: 992px) {
+      .calc-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+    .calc-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .calc-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .calc-label {
+      font-weight: var(--weight-label);
+      color: var(--color-text);
+      font-size: var(--size-label);
+    }
+    .calc-select, .calc-range {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+    }
+    .calc-range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .calc-range-val {
+      font-family: var(--font-mono);
+      font-weight: bold;
+      min-width: 32px;
+    }
+    .calc-results-panel {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .calc-gauge {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 8px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 24px;
+      transition: border-color 0.3s ease;
+    }
+    .calc-gauge-val {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--color-text);
+      line-height: 1;
+    }
+    .calc-gauge-lbl {
+      font-size: var(--size-caption);
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+    .calc-status {
+      font-family: var(--font-heading);
+      font-size: var(--size-h4);
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .calc-bar-container {
+      width: 100%;
+      height: 8px;
+      background-color: var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .calc-bar {
+      height: 100%;
+      width: 100%;
+      background-color: var(--color-primary);
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+    .calc-recommendation {
+      font-size: var(--size-label);
+      color: var(--color-text-muted);
+      margin-bottom: 24px;
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
@@ -844,6 +965,73 @@
 
       </div>
     </section>
+
+    <!-- INTERACTIVE ACOUSTIC CALCULATOR -->
+    <section class="calculator-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive Acoustic Advisor</h2>
+          <p>Estimate the reverb properties of your room based on dimensions, surface types, and target treatments.</p>
+        </div>
+        <div class="calc-card">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="calc-group">
+                <label class="calc-label" for="room-type">1. Select Target Room Type</label>
+                <select id="room-type" class="calc-select" onchange="calculateRT60()">
+                  <option value="studio">Recording Studio (Target: 0.3s)</option>
+                  <option value="theater">Home Theater (Target: 0.4s)</option>
+                  <option value="office" selected>Corporate Office (Target: 0.6s)</option>
+                </select>
+              </div>
+              <div class="calc-group">
+                <label class="calc-label" for="room-size">2. Room Size (Area)</label>
+                <select id="room-size" class="calc-select" onchange="calculateRT60()">
+                  <option value="small">Small Room (~150 sq ft)</option>
+                  <option value="medium" selected>Medium Space (~400 sq ft)</option>
+                  <option value="large">Large Hall (~1000 sq ft)</option>
+                </select>
+              </div>
+              <div class="calc-group">
+                <label class="calc-label" for="wall-type">3. Existing Surface Material</label>
+                <select id="wall-type" class="calc-select" onchange="calculateRT60()">
+                  <option value="drywall">Drywall / Carpet (Moderate Echo)</option>
+                  <option value="concrete" selected>Concrete / Glass (Severe Echo)</option>
+                  <option value="wood">Wood Paneling (Mild Echo)</option>
+                </select>
+              </div>
+              <div class="calc-group">
+                <label class="calc-label" for="panel-qty">4. Absorber Panels to Add (2' x 4')</label>
+                <div class="calc-range-wrap">
+                  <input type="range" id="panel-qty" class="calc-range" min="0" max="30" value="0" oninput="updateRangeVal('panel-qty', this.value); calculateRT60();">
+                  <span class="calc-range-val" id="val-panel-qty">0</span>
+                </div>
+              </div>
+              <div class="calc-group">
+                <label class="calc-label" for="baffle-qty">5. Ceiling Baffles to Add</label>
+                <div class="calc-range-wrap">
+                  <input type="range" id="baffle-qty" class="calc-range" min="0" max="40" value="0" oninput="updateRangeVal('baffle-qty', this.value); calculateRT60();">
+                  <span class="calc-range-val" id="val-baffle-qty">0</span>
+                </div>
+              </div>
+            </div>
+            <div class="calc-results-panel">
+              <div class="calc-gauge" id="calc-gauge">
+                <div class="calc-gauge-val" id="calc-rt60-display">1.85s</div>
+                <div class="calc-gauge-lbl">Predicted RT60</div>
+              </div>
+              <div class="calc-status" id="calc-status">Severe Reverb</div>
+              <div class="calc-bar-container">
+                <div class="calc-bar" id="calc-bar" style="width: 100%;"></div>
+              </div>
+              <p class="calc-recommendation" id="calc-recommendation">Your room requires sound absorption. Add panels or baffles to reduce echo decay to the target level.</p>
+              <a href="contact.html" class="btn btn-primary" style="width: 100%;">Get Engineered Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA SECTION -->
     <section class="cta"
       style="background-color: var(--color-primary); color: #fff; text-align: center; padding-block: calc(var(--spacing-base) * 16);">
@@ -945,6 +1133,103 @@
           }, 30);
         });
       }
+    });
+
+    // Acoustic Advisor Calculator Logic
+    function updateRangeVal(id, val) {
+      const el = document.getElementById('val-' + id);
+      if (el) el.innerText = val;
+    }
+
+    function calculateRT60() {
+      const roomType = document.getElementById('room-type').value;
+      const roomSize = document.getElementById('room-size').value;
+      const wallType = document.getElementById('wall-type').value;
+      const panelQty = parseInt(document.getElementById('panel-qty').value) || 0;
+      const baffleQty = parseInt(document.getElementById('baffle-qty').value) || 0;
+
+      // Base RT60 definitions [small, medium, large]
+      let baseRT60 = 1.2; // default
+      if (roomSize === 'small') {
+        baseRT60 = wallType === 'concrete' ? 1.6 : wallType === 'drywall' ? 0.95 : 0.75;
+      } else if (roomSize === 'medium') {
+        baseRT60 = wallType === 'concrete' ? 2.3 : wallType === 'drywall' ? 1.35 : 1.05;
+      } else { // large
+        baseRT60 = wallType === 'concrete' ? 3.6 : wallType === 'drywall' ? 2.1 : 1.65;
+      }
+
+      // Targets
+      const targets = { studio: 0.3, theater: 0.4, office: 0.6 };
+      const target = targets[roomType] || 0.6;
+
+      // Absorption factors per panel/baffle based on room volume estimation
+      let panelCoeff = 0.055;
+      let baffleCoeff = 0.045;
+      if (roomSize === 'medium') {
+        panelCoeff = 0.035;
+        baffleCoeff = 0.028;
+      } else if (roomSize === 'large') {
+        panelCoeff = 0.016;
+        baffleCoeff = 0.012;
+      }
+
+      // Calculate final RT60 decay time
+      let calculatedRT60 = baseRT60 - (panelQty * panelCoeff) - (baffleQty * baffleCoeff);
+      calculatedRT60 = Math.max(0.18, calculatedRT60); // absolute dampening limit
+
+      // Update UI elements
+      const displayEl = document.getElementById('calc-rt60-display');
+      const statusEl = document.getElementById('calc-status');
+      const gaugeEl = document.getElementById('calc-gauge');
+      const barEl = document.getElementById('calc-bar');
+      const recEl = document.getElementById('calc-recommendation');
+
+      if (displayEl) displayEl.innerText = calculatedRT60.toFixed(2) + 's';
+
+      // Determine statuses, colors & text recommendations
+      const diff = calculatedRT60 - target;
+      
+      let statusText = "";
+      let borderColor = "";
+      let barWidth = 100;
+      let recText = "";
+
+      if (diff > 0.5) {
+        statusText = "Severe Echo / Reverb";
+        borderColor = "var(--color-secondary)"; // Coral
+        barWidth = 100;
+        recText = `Your space has significant slap echo. We recommend adding at least ${Math.ceil((diff - 0.1) / panelCoeff)} more Absorber Panels to control the reflection fields.`;
+      } else if (diff > 0.15) {
+        statusText = "Moderate Reverb";
+        borderColor = "#EAB308"; // Yellow-orange
+        barWidth = 70;
+        recText = `Better, but still muddy. Add around ${Math.ceil(diff / panelCoeff)} additional acoustic panels or ceiling baffles to lock down speech intelligibility.`;
+      } else if (diff < -0.15) {
+        statusText = "Acoustically Dead";
+        borderColor = "#3B82F6"; // Blue
+        barWidth = 30;
+        recText = "The space is highly damped. This is ideal for voiceover, but too dry for general office work or tracking acoustic instruments. Consider removing a few panels.";
+      } else {
+        statusText = "Optimal Acoustic Environment";
+        borderColor = "#22C55E"; // Green
+        barWidth = 50;
+        recText = `Perfect! You've achieved the target decay rate of ${target}s. The room will support high dialogue clarity, full dynamic range, and zero flutter echoes.`;
+      }
+
+      if (statusEl) statusEl.innerText = statusText;
+      if (gaugeEl) {
+        gaugeEl.style.borderColor = borderColor;
+      }
+      if (barEl) {
+        barEl.style.width = barWidth + '%';
+        barEl.style.backgroundColor = borderColor;
+      }
+      if (recEl) recEl.innerText = recText;
+    }
+
+    // Initialize calculator
+    document.addEventListener('DOMContentLoaded', () => {
+      calculateRT60();
     });
   </script>
 </body>

@@ -447,6 +447,39 @@
         gap: 24px !important;
       }
     }
+
+    .profile-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-text);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
+      text-decoration: none;
+    }
+    .profile-btn:hover {
+      color: var(--color-primary);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 400px) {
+      .dash-actions {
+        gap: 6px;
+      }
+      .dash-navbar {
+        padding: 0 calc(var(--spacing-base) * 1.5);
+      }
+      .dash-brand {
+        font-size: 1.3rem;
+      }
+      .theme-toggle-btn, .rtl-toggle-btn, .profile-btn {
+        padding: 4px;
+      }
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
@@ -460,6 +493,7 @@
     <div class="dash-actions">
       <button class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="ph ph-moon"></i></button>
       <button class="rtl-toggle-btn" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+      <a href="#" class="profile-btn" aria-label="User Profile"><i class="ph ph-user"></i></a>
     </div>
   </header>
 

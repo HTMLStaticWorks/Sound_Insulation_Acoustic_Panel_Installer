@@ -251,6 +251,252 @@
       box-shadow: 0 6px 20px rgba(244, 98, 58, 0.4);
       color: #fff;
     }
+
+    /* Process Section CSS */
+    .process-section {
+      background-color: var(--color-bg);
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: calc(var(--spacing-base) * 6);
+    }
+    @media (min-width: 768px) {
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 992px) {
+      .process-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .process-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      text-align: center;
+    }
+    .process-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--color-primary);
+    }
+    .process-step-num {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--color-primary-soft);
+      line-height: 1;
+      margin-bottom: 16px;
+      transition: color 0.3s ease;
+    }
+    .process-card:hover .process-step-num {
+      color: var(--color-primary);
+    }
+    .process-card h3 {
+      font-size: var(--size-h4);
+      margin-bottom: 12px;
+    }
+    .process-card p {
+      font-size: var(--size-label);
+      margin-bottom: 0;
+    }
+
+    /* Simulator Section CSS */
+    .simulator-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .simulator-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-top: calc(var(--spacing-base) * 6);
+    }
+    @media (min-width: 992px) {
+      .simulator-wrap {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+    .simulator-display {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .simulator-display:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border-color: var(--color-primary);
+    }
+    [data-theme="dark"] .simulator-display:hover {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    }
+    .simulator-canvas-container {
+      width: 100%;
+      height: 180px;
+      position: relative;
+      margin-bottom: 16px;
+      background: rgba(0, 0, 0, 0.02);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: background-color 0.3s ease;
+    }
+    .simulator-canvas-container:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+    [data-theme="dark"] .simulator-canvas-container:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    [data-theme="dark"] .simulator-canvas-container {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .simulator-canvas-container canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .simulator-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: var(--size-caption);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+    .simulator-status-badge:hover {
+      transform: scale(1.05);
+    }
+    .badge-untreated {
+      background-color: var(--color-coral-soft);
+      color: var(--color-secondary);
+    }
+    .badge-treated {
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+    .simulator-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      gap: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--color-border);
+      padding-top: 16px;
+    }
+    .simulator-stat {
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .simulator-stat:hover {
+      transform: translateY(-2px);
+    }
+    .simulator-stat-val {
+      font-family: var(--font-mono);
+      font-size: var(--size-h3);
+      font-weight: bold;
+      color: var(--color-text);
+      line-height: 1.2;
+      transition: color 0.2s ease;
+    }
+    .simulator-stat:hover .simulator-stat-val {
+      color: var(--color-primary);
+    }
+    .simulator-stat-lbl {
+      font-size: var(--size-caption);
+      color: var(--color-text-muted);
+    }
+    .simulator-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+      text-align: center;
+    }
+    .simulator-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 6px;
+      border-radius: var(--radius);
+    }
+    .simulator-tab-btn {
+      background: none;
+      border: none;
+      padding: 12px;
+      font-family: var(--font-heading);
+      font-size: var(--size-label);
+      font-weight: bold;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .simulator-tab-btn.active {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      box-shadow: var(--shadow);
+    }
+    .simulator-tab-btn:hover {
+      transform: translateY(-1px);
+    }
+    .simulator-tab-btn:hover:not(.active) {
+      color: var(--color-text);
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+    [data-theme="dark"] .simulator-tab-btn:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+    .play-audio-btn {
+      width: 100%;
+      background-color: var(--color-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: bold;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .play-audio-btn:hover {
+      background-color: #005699;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 104, 184, 0.35);
+    }
+    .play-audio-btn:active {
+      transform: translateY(-1px);
+    }
+    .play-audio-btn.playing {
+      background-color: var(--color-secondary);
+    }
+    .simulator-help-text {
+      font-size: var(--size-caption);
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: -8px;
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
@@ -425,6 +671,38 @@
       </div>
     </section>
 
+    <!-- PROCESS SECTION -->
+    <section class="process-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Engineering Process</h2>
+          <p>We deliver guaranteed acoustic results through a rigorous four-phase scientific methodology.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-card">
+            <div class="process-step-num">01</div>
+            <h3>Acoustic Analysis</h3>
+            <p>We perform on-site measurements mapping decay rates (RT60), identifying room modes, and calculating exact noise floor thresholds.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-step-num">02</div>
+            <h3>Simulation & Design</h3>
+            <p>Using 3D ray-tracing simulations, we design custom absorbing, diffusing, and isolating layouts tailored to your room's dimensions.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-step-num">03</div>
+            <h3>Custom Fabrication</h3>
+            <p>We manufacture premium treatments in-house using sustainably sourced hardwoods and high-performance absorption cores.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-step-num">04</div>
+            <h3>Installation & Sign-Off</h3>
+            <p>Our team installs every panel to precise tolerances, then measures final performance metrics to certify target isolation levels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FEATURED PRODUCTS -->
     <section class="featured-products" style="background-color: var(--color-surface);">
       <div class="container">
@@ -462,6 +740,53 @@
         </div>
       </div>
     </section>
+
+    <!-- ACOUSTIC SIMULATOR -->
+    <section class="simulator-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Acoustic Environment Simulator</h2>
+          <p>Experience the immediate scientific difference between an untreated, echoing space and an AcoustiCore engineered environment.</p>
+        </div>
+        <div class="simulator-wrap">
+          <div class="simulator-display">
+            <div class="simulator-canvas-container">
+              <canvas id="simulator-canvas"></canvas>
+            </div>
+            <div id="simulator-badge" class="simulator-status-badge badge-untreated">
+              <i class="ph ph-warning-circle"></i> Untreated Room
+            </div>
+            <div class="simulator-info-grid">
+              <div class="simulator-stat">
+                <div class="simulator-stat-val" id="sim-rt60">1.85s</div>
+                <div class="simulator-stat-lbl">Decay Rate (RT60)</div>
+              </div>
+              <div class="simulator-stat">
+                <div class="simulator-stat-val" id="sim-status">Severe Reverb</div>
+                <div class="simulator-stat-lbl">Acoustic Status</div>
+              </div>
+            </div>
+          </div>
+          <div class="simulator-controls">
+            <h3>Configure Your Environment</h3>
+            <p>Toggle the tabs below to switch the simulated acoustic properties of the room, then click the test button to play a synthesized sound response.</p>
+            <div class="simulator-tabs">
+              <button class="simulator-tab-btn active" id="tab-untreated" onclick="setSimMode('untreated')">
+                <i class="ph ph-megaphone"></i> Untreated Room
+              </button>
+              <button class="simulator-tab-btn" id="tab-treated" onclick="setSimMode('treated')">
+                <i class="ph ph-shield-check"></i> Treated Room
+              </button>
+            </div>
+            <button class="btn play-audio-btn" id="play-sim-audio">
+              <i class="ph ph-play-circle"></i> Play Test Sound
+            </button>
+            <p class="simulator-help-text">For the best experience, wear headphones to hear the stereo reverb depth.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TESTIMONIALS -->
     <section class="testimonials">
       <div class="container">
@@ -607,6 +932,208 @@
             dbEl.innerText = current + 'dB';
           }
         }, 30);
+      }
+    });
+
+    // Acoustic Simulator Logic
+    let simMode = 'untreated';
+    let canvas, ctx;
+    let animationFrameId = null;
+    let waveAmplitude = 0;
+    let wavePhase = 0;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playSimulatedAudio() {
+      initAudio();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      // Create a short sound source (synth woodblock)
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.15);
+
+      gainNode.gain.setValueAtTime(0.8, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+
+      osc.connect(gainNode);
+
+      if (simMode === 'untreated') {
+        const delay = audioCtx.createDelay();
+        const feedback = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        delay.delayTime.value = 0.18;
+        feedback.gain.value = 0.65;
+        filter.type = 'lowpass';
+        filter.frequency.value = 1000;
+
+        gainNode.connect(delay);
+        delay.connect(filter);
+        filter.connect(feedback);
+        feedback.connect(delay);
+
+        gainNode.connect(audioCtx.destination);
+        delay.connect(audioCtx.destination);
+
+        waveAmplitude = 1.0;
+      } else {
+        gainNode.connect(audioCtx.destination);
+        waveAmplitude = 0.8;
+      }
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.5);
+    }
+
+    function setSimMode(mode) {
+      simMode = mode;
+      
+      const tabUntreated = document.getElementById('tab-untreated');
+      const tabTreated = document.getElementById('tab-treated');
+      const badge = document.getElementById('simulator-badge');
+      const rt60 = document.getElementById('sim-rt60');
+      const status = document.getElementById('sim-status');
+
+      if (!tabUntreated || !tabTreated) return;
+
+      if (mode === 'untreated') {
+        tabUntreated.classList.add('active');
+        tabTreated.classList.remove('active');
+        
+        badge.className = 'simulator-status-badge badge-untreated';
+        badge.innerHTML = '<i class="ph ph-warning-circle"></i> Untreated Room';
+        
+        rt60.innerText = '1.85s';
+        status.innerText = 'Severe Reverb';
+      } else {
+        tabUntreated.classList.remove('active');
+        tabTreated.classList.add('active');
+        
+        badge.className = 'simulator-status-badge badge-treated';
+        badge.innerHTML = '<i class="ph ph-shield-check"></i> Treated Room';
+        
+        rt60.innerText = '0.28s';
+        status.innerText = 'Perfect Clarity';
+      }
+    }
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio;
+      canvas.height = rect.height * window.devicePixelRatio;
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    }
+    
+    function animateWaves() {
+      if (!canvas || !ctx) return;
+      const width = canvas.width / window.devicePixelRatio;
+      const height = canvas.height / window.devicePixelRatio;
+      
+      ctx.clearRect(0, 0, width, height);
+      
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const waveColor = simMode === 'untreated' ? '#F4623A' : '#0068B8';
+      
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < width; i += 40) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, height);
+        ctx.stroke();
+      }
+      for (let j = 0; j < height; j += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, j);
+        ctx.lineTo(width, j);
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.strokeStyle = waveColor;
+      ctx.lineWidth = 2.5;
+
+      const midY = height / 2;
+      const baseAmp = waveAmplitude * 45;
+
+      if (simMode === 'untreated') {
+        for (let layer = 0; layer < 3; layer++) {
+          ctx.beginPath();
+          ctx.strokeStyle = waveColor + (layer === 0 ? 'FF' : layer === 1 ? '77' : '33');
+          ctx.lineWidth = layer === 0 ? 2.5 : 1.5;
+          const shift = layer * 15;
+          const jitterAmp = baseAmp * (1 - layer * 0.3);
+
+          for (let x = 0; x < width; x++) {
+            const angle = (x / 25) + wavePhase + shift;
+            const noise = Math.sin(x/5 + wavePhase * 3) * 3;
+            const y = midY + Math.sin(angle) * jitterAmp + noise * waveAmplitude;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        
+        waveAmplitude = Math.max(0.15, waveAmplitude * 0.98);
+        wavePhase += 0.12;
+      } else {
+        ctx.beginPath();
+        ctx.strokeStyle = waveColor;
+        ctx.lineWidth = 3;
+        for (let x = 0; x < width; x++) {
+          const angle = (x / 60) + wavePhase;
+          const damping = Math.exp(-x / (width * 0.4));
+          const y = midY + Math.sin(angle) * baseAmp * damping;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        
+        waveAmplitude = Math.max(0.05, waveAmplitude * 0.94);
+        wavePhase += 0.07;
+      }
+
+      ctx.beginPath();
+      ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
+      ctx.moveTo(0, midY);
+      ctx.lineTo(width, midY);
+      ctx.stroke();
+
+      animationFrameId = requestAnimationFrame(animateWaves);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      canvas = document.getElementById('simulator-canvas');
+      if (canvas) {
+        ctx = canvas.getContext('2d');
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        setSimMode('untreated');
+        waveAmplitude = 0.15;
+        animateWaves();
+
+        const playBtn = document.getElementById('play-sim-audio');
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            try {
+              playSimulatedAudio();
+            } catch (e) {
+              console.error("Web Audio API not supported", e);
+            }
+          });
+        }
       }
     });
   </script>
